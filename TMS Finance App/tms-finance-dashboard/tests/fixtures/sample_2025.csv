@@ -1,0 +1,13 @@
+TxnId,Type,Date,Num,Name,Memo,Account,Class,Clr,Debit/Credit
+5001,Invoice,2025-01-10,INV-101,Dell Inc,Freight services,Service Revenue,RETAIL-DELL,,"-6000.00"
+5001,Invoice,2025-01-10,INV-101,Dell Inc,Freight services,Accounts Receivable,RETAIL-DELL,,"6000.00"
+5002,Invoice,2025-02-14,INV-102,Mexilink,Forwarding,Service Revenue,FFW,,"-2000.00"
+5002,Invoice,2025-02-14,INV-102,Mexilink,Forwarding,Accounts Receivable,FFW,,"2000.00"
+6001,Bill,2025-01-15,BILL-101,FedEx,Line haul Jan,US Line Haul,RETAIL-DELL,,"1400.00"
+6001,Bill,2025-01-15,BILL-101,FedEx,Line haul Jan,Accounts Payable,RETAIL-DELL,,"-1400.00"
+6002,Bill,2025-02-05,BILL-102,WH Staffing,Temp workers,Temp Fees,AUS WHSE,,"700.00"
+6002,Bill,2025-02-05,BILL-102,WH Staffing,Temp workers,Accounts Payable,AUS WHSE,,"-700.00"
+7001,Check,2025-01-31,CHK-101,Landlord,Office rent Jan,Rent,ADMINISTRATION,,"2100.00"
+7001,Check,2025-01-31,CHK-101,Landlord,Office rent Jan,Checking,ADMINISTRATION,,"-2100.00"
+7002,Check,2025-02-28,CHK-102,Payroll,Feb salaries,Salaries & Wages,ADMINISTRATION,,"3800.00"
+7002,Check,2025-02-28,CHK-102,Payroll,Feb salaries,Checking,ADMINISTRATION,,"-3800.00"

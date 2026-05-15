@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 65">
+  <defs>
+    <style>
+      .tms-text { font-family: 'Arial Black', 'Impact', Arial, sans-serif; font-weight: 900; font-size: 64px; fill: #1B3A5C; }
+    </style>
+  </defs>
+  <!-- TMS text -->
+  <text x="100" y="54" text-anchor="middle" class="tms-text">TMS</text>
+  <!-- Red accent slash overlaying right stroke of M -->
+  <line x1="116" y1="5" x2="132" y2="55" stroke="#E02D3C" stroke-width="6.5" stroke-linecap="butt"/>
+</svg>

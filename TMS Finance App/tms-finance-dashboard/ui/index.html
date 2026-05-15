@@ -1,0 +1,2585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TMS Financial Analytics</title>
+<!-- Fonts loaded via CSS @import (falls back gracefully offline) -->
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== SPLASH SCREEN (TMS logo background) ===== -->
+<div class="splash-screen" id="splashScreen">
+  <div class="splash-content">
+    <div class="splash-title">TMS Financial Analytics</div>
+    <div class="splash-subtitle">Loading workspace</div>
+    <div class="splash-loader"><div class="splash-loader-bar"></div></div>
+  </div>
+</div>
+<script>
+  (function () {
+    var splash = document.getElementById('splashScreen');
+    if (!splash) return;
+    var hide = function () {
+      splash.classList.add('fade-out');
+      setTimeout(function () { splash.classList.add('hidden'); }, 600);
+    };
+    window.addEventListener('load', function () { setTimeout(hide, 900); });
+    setTimeout(hide, 5000); // safety net so it never sticks
+  })();
+</script>
+
+<!-- ===== SIDEBAR ===== -->
+<div class="sidebar">
+  <div class="sidebar-header">
+    <img src="img/tms-stack-logo.jpg" alt="TMS" class="sidebar-logo-img">
+    <div class="sidebar-subtitle">Analytics Dashboard</div>
+  </div>
+
+  <!-- Upload -->
+  <div class="upload-area" id="uploadArea" onclick="window.App.openFileDialog()" title="Click to upload QuickBooks CSV files">
+    <div class="upload-area-icon">📂</div>
+    <div class="upload-area-text">
+      <strong>Upload QuickBooks CSV</strong><br>
+      Click to select files
+    </div>
+  </div>
+
+  <!-- Unmapped warning -->
+  <div class="unmapped-badge" id="unmappedBadge" onclick="window.App.navigate('settings')">
+    ⚠️ <span id="unmappedCount">0</span> unmapped accounts — click to fix
+  </div>
+
+  <!-- Data status -->
+  <div class="data-status" id="dataStatus" style="display:none">
+    <div class="data-status-title">Loaded Data</div>
+    <div id="dataStatusRows"></div>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="nav-item nav-dashboard" id="nav-generalDashboard" onclick="window.App.navigate('generalDashboard')" tabindex="0">
+    <span class="nav-icon">🏠</span> <strong>General Dashboard</strong>
+  </div>
+
+  <div class="sidebar-section" style="border-left-color:#4A9ADE" onclick="window._navToggle(this)">
+    <span class="sec-icon">🏢</span> Profile <span class="sec-arrow">▸</span>
+  </div>
+  <div class="nav-group">
+    <div class="nav-item" id="nav-company" onclick="window.App.navigate('company')" tabindex="0">
+      <span class="nav-icon">🏢</span> Company Profile
+    </div>
+  </div>
+
+  <div class="sidebar-section" style="border-left-color:#7C3AED" onclick="window._navToggle(this)">
+    <span class="sec-icon">🎯</span> Strategic Planning <span class="sec-arrow">▸</span>
+  </div>
+  <div class="nav-group">
+    <div class="nav-item" id="nav-strategic" onclick="window.App.navigate('strategic')" tabindex="0">
+      <span class="nav-icon">🎯</span> Strategic Plan
+    </div>
+    <div class="nav-item" id="nav-performance" onclick="window.App.navigate('performance')" tabindex="0">
+      <span class="nav-icon">🏆</span> Goals Setting
+    </div>
+  </div>
+
+  <div class="nav-divider"></div>
+
+  <div class="sidebar-section nav-mega" style="border-left-color:#2E75B6" onclick="window._navToggle(this)">
+    <span class="sec-icon">💰</span> Financials <span class="sec-arrow">▸</span>
+  </div>
+  <div class="nav-group">
+    <div class="nav-sub-header" onclick="window._subToggle(this)">Finance <span class="sub-arrow">▸</span></div>
+    <div class="nav-subgroup">
+      <div class="nav-item" id="nav-overviewMain" onclick="window.App.navigate('overviewMain')" tabindex="0">
+        <span class="nav-icon">📊</span> Overview
+      </div>
+      <div class="nav-item" id="nav-pnlMain" onclick="window.App.navigate('pnlMain')" tabindex="0">
+        <span class="nav-icon">📋</span> P&amp;L Summary
+      </div>
+      <div class="nav-item" id="nav-salesBreakdown" onclick="window.App.navigate('salesBreakdown')" tabindex="0">
+        <span class="nav-icon">💰</span> Sales Breakdown
+      </div>
+      <div class="nav-item" id="nav-cogs" onclick="window.App.navigate('cogs')" tabindex="0">
+        <span class="nav-icon">🏭</span> COGS Analysis
+      </div>
+      <div class="nav-item" id="nav-opex" onclick="window.App.navigate('opex')" tabindex="0">
+        <span class="nav-icon">📑</span> OPEX Tracking
+      </div>
+      <div class="nav-item" id="nav-arAnalysis" onclick="window.App.navigate('arAnalysis')" tabindex="0">
+        <span class="nav-icon">🧾</span> AR Analysis
+      </div>
+      <div class="nav-item" id="nav-daysToInvoice" onclick="window.App.navigate('daysToInvoice')" tabindex="0">
+        <span class="nav-icon">📅</span> Days to Invoice
+      </div>
+      <div class="nav-item" id="nav-taxReturns" onclick="window.App.navigate('taxReturns')" tabindex="0">
+        <span class="nav-icon">📑</span> Tax Returns
+      </div>
+      <div class="nav-item" id="nav-balanceSheet" onclick="window.App.navigate('balanceSheet')" tabindex="0">
+        <span class="nav-icon">⚖️</span> Balance Sheet
+      </div>
+    </div>
+    <div class="nav-sub-header" onclick="window._subToggle(this)">Volumes <span class="sub-arrow">▸</span></div>
+    <div class="nav-subgroup">
+      <div class="nav-item" id="nav-businessVolumes" onclick="window.App.navigate('businessVolumes')" tabindex="0">
+        <span class="nav-icon">📈</span> Volume Summary
+      </div>
+      <div class="nav-item" id="nav-lobVolumes" onclick="window.App.navigate('lobVolumes')" tabindex="0">
+        <span class="nav-icon">📊</span> LOB Volumes
+      </div>
+      <div class="nav-item" id="nav-otrLoads" onclick="window.App.navigate('otrLoads')" tabindex="0">
+        <span class="nav-icon">🚛</span> OTR Loads
+      </div>
+      <div class="nav-item" id="nav-customerVolumes" onclick="window.App.navigate('customerVolumes')" tabindex="0">
+        <span class="nav-icon">👥</span> By Customer
+      </div>
+    </div>
+    <div class="nav-sub-header" onclick="window._subToggle(this)">LOB Financials <span class="sub-arrow">▸</span></div>
+    <div class="nav-subgroup">
+      <div class="nav-item" id="nav-lobFinancials" onclick="window.App.navigate('lobFinancials')" tabindex="0">
+        <span class="nav-icon">📊</span> Overview LOB
+      </div>
+      <div class="nav-item" id="nav-lobPnl" onclick="window.App.navigate('lobFinancials');setTimeout(()=>window.LobFinancialsPage.switchTab('pnl'),100)" tabindex="0">
+        <span class="nav-icon">📋</span> P&amp;L by LOB
+      </div>
+      <div class="nav-item" id="nav-lobWarehouse" onclick="window.App.navigate('lobFinancials');setTimeout(()=>window.LobFinancialsPage.switchTab('warehouse'),100)" tabindex="0">
+        <span class="nav-icon">🏭</span> Warehouse LOB
+      </div>
+      <div class="nav-item" id="nav-lobTraffic" onclick="window.App.navigate('lobFinancials');setTimeout(()=>window.LobFinancialsPage.switchTab('traffic'),100)" tabindex="0">
+        <span class="nav-icon">🚛</span> Traffic LOB
+      </div>
+      <div class="nav-item" id="nav-lobFfwd" onclick="window.App.navigate('lobFinancials');setTimeout(()=>window.LobFinancialsPage.switchTab('ffwd'),100)" tabindex="0">
+        <span class="nav-icon">🌐</span> FFWD LOB
+      </div>
+    </div>
+    <div class="nav-sub-header" onclick="window._subToggle(this)">Financial Planning <span class="sub-arrow">▸</span></div>
+    <div class="nav-subgroup">
+      <div class="nav-item" id="nav-fpOverview" onclick="window.App.navigate('fpOverview')" tabindex="0">
+        <span class="nav-icon">📊</span> FP Overview
+      </div>
+      <div class="nav-item" id="nav-fpPnl" onclick="window.App.navigate('fpPnl')" tabindex="0">
+        <span class="nav-icon">📋</span> FP P&amp;L
+      </div>
+      <div class="nav-item" id="nav-fpSales" onclick="window.App.navigate('fpSales')" tabindex="0">
+        <span class="nav-icon">💰</span> FP Sales
+      </div>
+      <div class="nav-item" id="nav-fpCogs" onclick="window.App.navigate('fpCogs')" tabindex="0">
+        <span class="nav-icon">🏭</span> FP COGS
+      </div>
+      <div class="nav-item" id="nav-fpOpex" onclick="window.App.navigate('fpOpex')" tabindex="0">
+        <span class="nav-icon">📑</span> FP OPEX
+      </div>
+      <div class="nav-item" id="nav-fpAr" onclick="window.App.navigate('fpAr')" tabindex="0">
+        <span class="nav-icon">🧾</span> FP AR
+      </div>
+      <div class="nav-item" id="nav-fpDaysToInvoice" onclick="window.App.navigate('fpDaysToInvoice')" tabindex="0">
+        <span class="nav-icon">📅</span> FP Days to Invoice
+      </div>
+    </div>
+    <div class="nav-sub-header" onclick="window._subToggle(this)">Month End Closing <span class="sub-arrow">▸</span></div>
+    <div class="nav-subgroup">
+      <div class="nav-item" id="nav-monthEndClosing" onclick="window.App.navigate('monthEndClosing')" tabindex="0">
+        <span class="nav-icon">📅</span> Month End Closing
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-divider"></div>
+
+  <div class="sidebar-section" style="border-left-color:#06B6D4" onclick="window._navToggle(this)">
+    <span class="sec-icon">🛡️</span> Risk Management <span class="sec-arrow">▸</span>
+  </div>
+  <div class="nav-group">
+    <div class="nav-item" id="nav-assetManagement" onclick="window.App.navigate('assetManagement')" tabindex="0">
+      <span class="nav-icon">🏗️</span> Asset Management
+    </div>
+    <div class="nav-item" id="nav-contracts" onclick="window.App.navigate('contracts')" tabindex="0">
+      <span class="nav-icon">📄</span> Contracts
+    </div>
+    <div class="nav-item" id="nav-insurance" onclick="window.App.navigate('insurance')" tabindex="0">
+      <span class="nav-icon">🛡️</span> Insurance &amp; Bonds
+    </div>
+  </div>
+
+  <div class="sidebar-section" style="border-left-color:#DC2626" onclick="window._navToggle(this)">
+    <span class="sec-icon">✅</span> Compliance <span class="sec-arrow">▸</span>
+  </div>
+  <div class="nav-group">
+    <div class="nav-item" id="nav-compliance" onclick="window.App.navigate('compliance')" tabindex="0">
+      <span class="nav-icon">📋</span> CTPAT
+    </div>
+    <div class="nav-item" id="nav-oshaCompliance" onclick="window.App.navigate('oshaCompliance')" tabindex="0">
+      <span class="nav-icon">⚠️</span> OSHA
+    </div>
+    <div class="nav-item" id="nav-fdaCompliance" onclick="window.App.navigate('fdaCompliance')" tabindex="0">
+      <span class="nav-icon">🏥</span> FDA
+    </div>
+    <div class="nav-item" id="nav-fiveSCompliance" onclick="window.App.navigate('fiveSCompliance')" tabindex="0">
+      <span class="nav-icon">🏅</span> 5S
+    </div>
+  </div>
+
+  <div class="nav-divider"></div>
+
+  <div class="sidebar-section" style="border-left-color:#7C3AED" onclick="window._navToggle(this)">
+    <span class="sec-icon">👥</span> Human Resources <span class="sec-arrow">▸</span>
+  </div>
+  <div class="nav-group">
+    <div class="nav-item" id="nav-employeesNew" onclick="window.App.navigate('employeesNew')" tabindex="0">
+      <span class="nav-icon">👥</span> Employee Files
+    </div>
+    <div class="nav-item" id="nav-orgChart" onclick="window.App.navigate('orgChart')" tabindex="0">
+      <span class="nav-icon">🏢</span> Org Chart
+    </div>
+    <div class="nav-item" id="nav-nomina" onclick="window.App.navigate('nomina')" tabindex="0">
+      <span class="nav-icon">💵</span> Payroll
+    </div>
+    <div class="nav-item" id="nav-pto" onclick="window.App.navigate('pto')" tabindex="0">
+      <span class="nav-icon">🏖️</span> PTO
+    </div>
+    <div class="nav-item" id="nav-performance" onclick="window.App.navigate('performance')" tabindex="0">
+      <span class="nav-icon">🏆</span> Goals &amp; Performance
+    </div>
+    <div class="nav-item" id="nav-newEmployee" onclick="window.App.navigate('newEmployee')" tabindex="0">
+      <span class="nav-icon">🚀</span> New Hire
+    </div>
+    <div class="nav-item" id="nav-employeeTermination" onclick="window.App.navigate('employeeTermination')" tabindex="0">
+      <span class="nav-icon">📤</span> Termination
+    </div>
+    <div class="nav-item" id="nav-contractors" onclick="window.App.navigate('contractors')" tabindex="0">
+      <span class="nav-icon">📋</span> Contractors
+    </div>
+  </div>
+
+  <div class="sidebar-section" style="border-left-color:#F43F5E" onclick="window._navToggle(this)">
+    <span class="sec-icon">📊</span> Reports <span class="sec-arrow">▸</span>
+  </div>
+  <div class="nav-group">
+    <div class="nav-item" id="nav-partnerDistribution" onclick="window.App.navigate('partnerDistribution')" tabindex="0">
+      <span class="nav-icon">🤝</span> Partner Distribution
+    </div>
+    <div class="nav-item" id="nav-minorityReport" onclick="window.App.navigate('minorityReport')" tabindex="0">
+      <span class="nav-icon">🏢</span> Minority Reports
+    </div>
+    <div class="nav-item" id="nav-bodPresentations" onclick="window.App.navigate('bodPresentations')" tabindex="0">
+      <span class="nav-icon">📑</span> BOD Presentations
+    </div>
+    <div class="nav-item" id="nav-roundRockWhPnl" onclick="window.App.navigate('roundRockWhPnl')" tabindex="0">
+      <span class="nav-icon">🏭</span> Round Rock WH P&amp;L
+    </div>
+    <div class="nav-item" id="nav-trafficOtrPnl" onclick="window.App.navigate('trafficOtrPnl')" tabindex="0">
+      <span class="nav-icon">🚛</span> Traffic OTR P&amp;L
+    </div>
+  </div>
+
+  <div class="nav-divider"></div>
+
+  <div class="sidebar-section" style="border-left-color:#475569" onclick="window._navToggle(this)">
+    <span class="sec-icon">⚙️</span> System <span class="sec-arrow">▸</span>
+  </div>
+  <div class="nav-group">
+    <div class="nav-item" id="nav-settings" onclick="window.App.navigate('settings')" tabindex="0">
+      <span class="nav-icon">⚙️</span> Settings &amp; Config
+    </div>
+    <div class="nav-item" id="nav-users" onclick="window.App.navigate('users')" tabindex="0">
+      <span class="nav-icon">🔐</span> User Management
+    </div>
+    <div class="nav-item" id="nav-auditLog" onclick="window.App.navigate('auditLog')" tabindex="0">
+      <span class="nav-icon">📜</span> Audit Log
+    </div>
+    <div class="nav-item" id="nav-allocation" onclick="window.App.navigate('allocation')" tabindex="0">
+      <span class="nav-icon">📊</span> Cost Allocation
+    </div>
+    <div class="nav-item" id="nav-costAllocation" onclick="window.App.navigate('costAllocation')" tabindex="0">
+      <span class="nav-icon">📐</span> Allocation Tables
+    </div>
+  </div>
+
+  <div class="sidebar-section" style="border-left-color:#7C3AED" onclick="window._navToggle(this)">
+    <span class="sec-icon">🛒</span> Purchases <span class="sec-arrow">▸</span>
+  </div>
+  <div class="nav-group">
+    <div class="nav-item" id="nav-ordenesCompra" onclick="window.App.navigate('ordenesCompra')" tabindex="0">
+      <span class="nav-icon">📦</span> Purchase Orders
+    </div>
+    <div class="nav-item" id="nav-vendors" onclick="window.App.navigate('vendors')" tabindex="0">
+      <span class="nav-icon">🏷️</span> Vendors
+    </div>
+  </div>
+
+  <button id="logoutBtn" onclick="window.App.logout()"
+          style="margin:14px 14px 10px;padding:10px 12px;background:transparent;color:#FCA5A5;border:1px solid rgba(252,165,165,0.35);border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:8px;width:calc(100% - 28px)"
+          onmouseover="this.style.background='rgba(220,38,38,0.15)';this.style.color='#FECACA'"
+          onmouseout="this.style.background='transparent';this.style.color='#FCA5A5'">
+    <span>🚪</span><span>Log Out</span>
+  </button>
+
+  <div class="sidebar-footer">
+    TMS-LP v1.0 &nbsp;·&nbsp; Local Only &nbsp;·&nbsp; No Data Leaves This Machine
+  </div>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="main">
+
+  <!-- Global error banner -->
+  <div class="error-banner" id="errorBanner">
+    <span class="error-banner-close" onclick="window.App.hideError()">✕</span>
+    <span id="errorText"></span>
+  </div>
+
+  <!-- ==================== STRATEGIC PLANNING ==================== -->
+  <div class="page" id="page-strategic">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">Strategic Planning</div>
+        <div class="page-desc">Three-Year Strategic Plan 2026 — 2028</div>
+      </div>
+      <div class="page-actions">
+        <button class="export-btn" id="stratExportImgBtn" onclick="window.StrategicPage.exportImage()" title="Export the full Strategic Planning page (all years) as a PNG">⬇ Export Image</button>
+        <button class="save-btn" id="stratSaveBtn" onclick="window.StrategicPage.save()" disabled>Saved</button>
+      </div>
+    </div>
+    <div class="page-content" id="strategicContent"></div>
+  </div>
+
+  <!-- ==================== OVERVIEW MAIN ==================== -->
+  <div class="page" id="page-overviewMain">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">Overview</div>
+        <div class="page-desc">Consolidated overview across all business units</div>
+      </div>
+    </div>
+    <div id="mfOverviewMain" style="padding:0 24px 8px"></div>
+    <div class="page-content" id="overviewMainContent"></div>
+  </div>
+
+  <!-- ==================== P&L SUMMARY MAIN ==================== -->
+  <div class="page" id="page-pnlMain">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">P&amp;L Summary</div>
+        <div class="page-desc">Main profit &amp; loss summary across all business units</div>
+      </div>
+      <div class="page-actions">
+        <button class="export-btn" onclick="window.PnlMainPage.exportExcel()">⬇ Export Excel</button>
+      </div>
+    </div>
+    <div id="mfPnlMain" style="padding:4px 24px 8px"></div>
+    <div class="page-content" id="pnlMainContent"></div>
+  </div>
+
+  <!-- ==================== SALES BREAKDOWN ==================== -->
+  <div class="page" id="page-salesBreakdown">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">Sales Breakdown</div>
+        <div class="page-desc">Consolidated sales overview across all business units</div>
+      </div>
+      <div class="page-actions">
+        <!-- Filters injected per tab -->
+        <div id="sbTmsFilters" style="display:none">
+          <div id="sbTmsYearFilter" class="year-filter" style="display:none"></div>
+          <div id="sbTmsQuarterFilter" class="year-filter" style="display:none"></div>
+          <div id="sbTmsMonthFilter" class="year-filter" style="display:none"></div>
+          <div id="sbTmsCustomerFilter" class="year-filter" style="display:none"></div>
+        </div>
+        <div id="sbLandstarFilters" style="display:none">
+          <div id="sbLandstarYearFilter" class="year-filter" style="display:none"></div>
+        </div>
+        <button class="export-btn" onclick="window.SalesBreakdownPage.exportExcel()">⬇ Export Excel</button>
+      </div>
+    </div>
+    <div id="mfSalesBreakdown" style="padding:4px 24px 8px"></div>
+    <div class="page-content" id="salesBreakdownContent"></div>
+  </div>
+
+  <!-- ==================== COGS ==================== -->
+  <div class="page" id="page-cogs">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">COGS Analysis</div>
+        <div class="page-desc">Transportation &amp; Warehouse cost breakdown</div>
+      </div>
+      <div class="page-actions">
+        <button class="export-btn" onclick="window.App.exportCSV('cogs')">⬇ Export CSV</button>
+      </div>
+    </div>
+    <div id="mfCogs" style="padding:4px 24px 8px"></div>
+    <div class="page-content" id="cogsContent">
+      <div class="empty-state" id="cogsEmpty">
+        <div class="empty-state-icon">🏭</div>
+        <div class="empty-state-title">No data loaded</div>
+        <div class="empty-state-desc">Upload your QuickBooks CSV files to view COGS analysis.</div>
+        <button class="empty-state-btn" onclick="window.App.openFileDialog()">Upload CSV Files</button>
+      </div>
+      <div id="cogsDashboard" style="display:none">
+        <!-- KPI Row -->
+        <div id="cogsKpiRow" class="kpi-row"></div>
+
+        <!-- Trend Charts Row -->
+        <div class="chart-row two-col">
+          <div class="chart-card">
+            <div class="chart-title">Total COGS Trend</div>
+            <div class="chart-container" id="chartCogsTrend" style="height:240px"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">COGS % of Revenue</div>
+            <div class="chart-container" id="chartCogsPctTrend" style="height:240px"></div>
+          </div>
+        </div>
+
+        <!-- Transport vs Warehouse Split -->
+        <div class="chart-row two-col">
+          <div class="chart-card">
+            <div class="chart-title">Transportation vs Warehouse (Stacked)</div>
+            <div class="chart-container" id="chartCogsStack" style="height:260px"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">COGS Mix % by Year</div>
+            <div class="chart-container" id="chartCogsMix" style="height:260px"></div>
+          </div>
+        </div>
+
+        <!-- YoY Variance Panel -->
+        <div id="cogsVariancePanel"></div>
+
+        <!-- Transportation Section -->
+        <div style="font-size:18px;font-weight:800;color:#1E293B;margin-top:24px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #E5E7EB">Transportation Costs</div>
+        <div class="chart-row two-col">
+          <div class="chart-card">
+            <div class="chart-title">Transportation by Account</div>
+            <div class="chart-container" id="chartCogsTransport" style="height:240px"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">Top Transportation Costs (Current Year)</div>
+            <div class="chart-container" id="chartCogsTransportTop" style="height:240px"></div>
+          </div>
+        </div>
+        <div class="table-card" id="cogsTransportCard">
+          <div class="table-header">
+            <div class="table-header-title">Transportation Services Detail</div>
+          </div>
+          <div class="table-wrap">
+            <table id="cogsTransportTable">
+              <thead id="cogsTransportHead"></thead>
+              <tbody id="cogsTransportBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Warehouse Section -->
+        <div style="font-size:18px;font-weight:800;color:#1E293B;margin-top:24px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #E5E7EB">Warehouse Costs</div>
+        <div class="chart-row two-col">
+          <div class="chart-card">
+            <div class="chart-title">Warehouse by Account</div>
+            <div class="chart-container" id="chartCogsWarehouse" style="height:240px"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">Top Warehouse Costs (Current Year)</div>
+            <div class="chart-container" id="chartCogsWarehouseTop" style="height:240px"></div>
+          </div>
+        </div>
+        <div class="table-card" id="cogsWarehouseCard">
+          <div class="table-header">
+            <div class="table-header-title">Warehouse Expenses Detail</div>
+          </div>
+          <div class="table-wrap">
+            <table id="cogsWarehouseTable">
+              <thead id="cogsWarehouseHead"></thead>
+              <tbody id="cogsWarehouseBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== OPEX ==================== -->
+  <div class="page" id="page-opex">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">OPEX Tracking</div>
+        <div class="page-desc">Operating expense line-item detail</div>
+      </div>
+      <div class="page-actions">
+        <button class="export-btn" onclick="window.App.exportCSV('opex')">⬇ Export CSV</button>
+      </div>
+    </div>
+    <div id="mfOpex" style="padding:4px 24px 8px"></div>
+    <div class="page-content" id="opexContent">
+      <div class="empty-state" id="opexEmpty">
+        <div class="empty-state-icon">📑</div>
+        <div class="empty-state-title">No data loaded</div>
+        <div class="empty-state-desc">Upload your QuickBooks CSV files to view OPEX tracking.</div>
+        <button class="empty-state-btn" onclick="window.App.openFileDialog()">Upload CSV Files</button>
+      </div>
+      <div id="opexDashboard" style="display:none">
+
+        <!-- KPI Row -->
+        <div class="kpi-row" id="opexKpiRow"></div>
+
+        <!-- Trend Charts -->
+        <div class="chart-row two-col">
+          <div class="chart-card">
+            <div class="chart-title">Total OPEX by Year</div>
+            <div class="chart-container" id="chartOpexTrend" style="height:220px"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">OPEX % of Revenue</div>
+            <div class="chart-container" id="chartOpexPctTrend" style="height:220px"></div>
+          </div>
+        </div>
+
+        <!-- Trend Charts excl. Professional Fees LP -->
+        <div class="chart-row two-col">
+          <div class="chart-card">
+            <div class="chart-title">Total OPEX by Year <span style="font-size:11px;color:var(--text-secondary);font-weight:400">(excl. Prof. Fees LP)</span></div>
+            <div class="chart-container" id="chartOpexTrendExPF" style="height:220px"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">OPEX % of Revenue <span style="font-size:11px;color:var(--text-secondary);font-weight:400">(excl. Prof. Fees LP)</span></div>
+            <div class="chart-container" id="chartOpexPctTrendExPF" style="height:220px"></div>
+          </div>
+        </div>
+
+        <!-- Category Mix Charts -->
+        <div class="chart-row two-col">
+          <div class="chart-card">
+            <div class="chart-title">OPEX Breakdown (Stacked)</div>
+            <div class="chart-container" id="chartOpexStack" style="height:220px"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">OPEX Category Mix (%)</div>
+            <div class="chart-container" id="chartOpexMix" style="height:220px"></div>
+          </div>
+        </div>
+
+        <!-- YoY Variance Panel -->
+        <div id="opexVariancePanel"></div>
+
+        <!-- Top Accounts -->
+        <div class="chart-card">
+          <div class="chart-title">Top OPEX Accounts (Current Year)</div>
+          <div class="chart-container" id="chartOpexTop" style="height:280px"></div>
+        </div>
+
+        <!-- Detail Table -->
+        <div class="table-card">
+          <div class="table-header">
+            <div class="table-header-title">Operating Expenses — Full Detail</div>
+          </div>
+          <div class="table-wrap">
+            <table id="opexTable">
+              <thead id="opexTableHead"></thead>
+              <tbody id="opexTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AR ANALYSIS ==================== -->
+  <div class="page" id="page-arAnalysis">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">AR Analysis</div>
+        <div class="page-desc">Accounts receivable aging, customer balances, and collection tracking</div>
+      </div>
+    </div>
+    <div class="page-content" id="arAnalysisContent"></div>
+  </div>
+
+  <!-- ==================== DAYS TO INVOICE ==================== -->
+  <div class="page" id="page-daysToInvoice">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">Days to Invoice</div>
+        <div class="page-desc">Cycle time analysis — days between Ship Date and Invoice Date, grouped by Bill To, Class, and Customer</div>
+      </div>
+    </div>
+    <div class="page-content" id="daysToInvoiceContent"></div>
+  </div>
+
+  <!-- ==================== BUSINESS VOLUMES ==================== -->
+  <div class="page" id="page-businessVolumes">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">Volume Summary</div>
+        <div class="page-desc">Transaction volumes, shipment counts, and operational metrics across all business units</div>
+      </div>
+    </div>
+    <div id="mfVolSummary" style="padding:0 24px 8px"></div>
+    <div class="page-content" id="businessVolumesContent"></div>
+  </div>
+
+  <!-- ==================== LOB VOLUMES ==================== -->
+  <div class="page" id="page-lobVolumes">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">LOB Volumes</div>
+        <div class="page-desc">Shipment volumes and operational metrics by Line of Business</div>
+      </div>
+    </div>
+    <div id="mfLobVolumes" style="padding:0 24px 8px"></div>
+    <div class="page-content" id="lobVolumesContent"></div>
+  </div>
+
+  <!-- ==================== VOLUMES BY CUSTOMER ==================== -->
+  <!-- ==================== OTR LOADS ==================== -->
+  <div class="page" id="page-otrLoads">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">OTR Loads</div>
+        <div class="page-desc">Over-the-road and distribution shipment volumes by LOB</div>
+      </div>
+    </div>
+    <div id="mfOtrLoads" style="padding:0 24px 8px"></div>
+    <div class="page-content" id="otrLoadsContent"></div>
+  </div>
+
+  <div class="page" id="page-customerVolumes">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">Volumes by Customer</div>
+        <div class="page-desc">Shipment volumes and operational metrics by customer</div>
+      </div>
+    </div>
+    <div id="mfCustVolumes" style="padding:0 24px 8px"></div>
+    <div class="page-content" id="customerVolumesContent"></div>
+  </div>
+
+  <!-- ==================== PARTNER DISTRIBUTION ==================== -->
+  <div class="page" id="page-partnerDistribution">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">Partner Distribution</div>
+        <div class="page-desc">Revenue and transaction distribution across partners and business relationships</div>
+      </div>
+    </div>
+    <div id="mfPartnerDist" style="padding:0 24px 8px"></div>
+    <div class="page-content" id="partnerDistributionContent"></div>
+  </div>
+
+  <!-- ==================== TAX RETURNS ==================== -->
+  <div class="page" id="page-taxReturns">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">Tax Returns</div>
+        <div class="page-desc">Upload and manage tax return documents by year for TMS, QHE US, and QHE Mexico</div>
+      </div>
+    </div>
+    <div class="page-content" id="taxReturnsContent"></div>
+  </div>
+
+  <div class="page" id="page-balanceSheet">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">Balance Sheet</div>
+        <div class="page-desc">Statement of Assets, Liabilities, and Partners' Capital - Trade Management Solutions LP</div>
+      </div>
+    </div>
+    <div class="page-content" id="balanceSheetContent"></div>
+  </div>
+
+  <!-- ==================== MINORITY REPORT ==================== -->
+  <div class="page" id="page-minorityReport">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">Minority Reports</div>
+        <div class="page-desc">Tier 1 &amp; Tier 2 minority supplier reporting by quarter — DELL sales and minority vendor spend</div>
+      </div>
+    </div>
+    <div class="page-content" id="minorityReportContent"></div>
+  </div>
+
+  <!-- ==================== ROUND ROCK WH P&L ==================== -->
+  <div class="page" id="page-roundRockWhPnl">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">Round Rock WH P&amp;L</div>
+        <div class="page-desc">Standalone P&amp;L for the Round Rock / Austin TX warehouse — Austin sub-LOB revenue, AUS WHSE costs, Austin/Round Rock payroll</div>
+      </div>
+      <div class="page-header-right">
+        <button class="btn" onclick="RoundRockWhPnlPage.exportPdf()"
+          style="padding:8px 18px;border:1px solid #2E75B6;border-radius:6px;background:#2E75B6;cursor:pointer;font-size:13px;color:#fff;display:flex;align-items:center;gap:6px;font-weight:600">
+          <span style="font-size:15px">&#128196;</span> Export to PDF
+        </button>
+      </div>
+    </div>
+    <div class="page-content" id="roundRockWhPnlContent"></div>
+  </div>
+
+  <!-- ==================== TRAFFIC OTR P&L ==================== -->
+  <div class="page" id="page-trafficOtrPnl">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">Traffic OTR P&amp;L</div>
+        <div class="page-desc">Standalone P&amp;L for the Traffic line of business — revenue across every sub-LOB tagged Traffic, with the matching COGS and OPEX lines</div>
+      </div>
+    </div>
+    <div class="page-content" id="trafficOtrPnlContent"></div>
+  </div>
+
+  <!-- ==================== BOD PRESENTATIONS ==================== -->
+  <div class="page" id="page-bodPresentations">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">BOD Presentations</div>
+        <div class="page-desc">Generate executive board presentations with multi-year financial performance and analysis</div>
+      </div>
+    </div>
+    <div class="page-content" id="bodPresentationsContent"></div>
+  </div>
+
+  <!-- ==================== COMPLIANCE ==================== -->
+  <div class="page" id="page-compliance">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">CTPAT Compliance</div>
+        <div class="page-desc">OEA/C-TPAT compliance management — processes and procedures for logistics security</div>
+      </div>
+      <div class="page-actions">
+        <button class="save-btn" id="complianceSaveBtn" onclick="window.CompliancePage.save()" disabled>Saved</button>
+      </div>
+    </div>
+    <div class="page-content" id="complianceContent"></div>
+  </div>
+
+  <!-- ==================== OSHA COMPLIANCE ==================== -->
+  <div class="page" id="page-oshaCompliance">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">OSHA Compliance</div>
+        <div class="page-desc">Occupational Safety and Health Administration compliance management</div>
+      </div>
+    </div>
+    <div class="page-content" id="oshaContent"></div>
+  </div>
+
+  <!-- ==================== FDA COMPLIANCE ==================== -->
+  <div class="page" id="page-fdaCompliance">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">FDA Compliance</div>
+        <div class="page-desc">Food and Drug Administration regulatory compliance management</div>
+      </div>
+    </div>
+    <div class="page-content" id="fdaContent"></div>
+  </div>
+
+  <!-- ==================== FIVE S COMPLIANCE ==================== -->
+  <div class="page" id="page-fiveSCompliance">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">5S Compliance</div>
+        <div class="page-desc">5S Lean methodology compliance — Sort, Set in Order, Shine, Standardize, Sustain</div>
+      </div>
+    </div>
+    <div class="page-content" id="fiveSContent"></div>
+  </div>
+
+  <!-- ==================== PTO ==================== -->
+  <div class="page" id="page-pto">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">PTO Management</div>
+        <div class="page-desc">Paid Time Off tracking — vacation, sick leave, personal days, and holiday balances</div>
+      </div>
+    </div>
+    <div class="page-content" id="ptoContent"></div>
+  </div>
+
+  <!-- ==================== NOMINA ==================== -->
+  <div class="page" id="page-nomina">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">Payroll</div>
+        <div class="page-desc">Payroll analysis across all entities</div>
+      </div>
+    </div>
+    <div id="mfNomina" style="padding:0 24px 8px"></div>
+    <div class="page-content" id="nominaContent"></div>
+  </div>
+
+  <!-- ==================== PAYROLL ==================== -->
+  <div class="page" id="page-payroll">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">Payroll Analysis</div>
+        <div class="page-desc">Headcount &amp; payroll cost trends (2020–2026) — Source: Intuit Payroll</div>
+      </div>
+    </div>
+    <div class="page-content" id="payrollContent">
+      <div class="empty-state" id="payrollEmpty">
+        <div class="empty-state-icon">💰</div>
+        <div class="empty-state-title">No payroll data loaded</div>
+        <div class="empty-state-desc">Upload your Intuit Payroll CSV file to view headcount, cost trends, and employee breakdowns.</div>
+        <button class="empty-state-btn" onclick="window.PayrollPage.uploadPayroll()">Upload Intuit Payroll CSV</button>
+      </div>
+      <div id="payrollDashboard" style="display:none">
+        <div class="kpi-row" id="payrollKpiRow"></div>
+        <div class="chart-row two-col">
+          <div class="chart-card">
+            <div class="chart-title">Headcount by Year</div>
+            <div class="chart-container" id="chartPayrollHeadcount" style="height:260px"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">Total Payroll Cost by Year</div>
+            <div class="chart-container" id="chartPayrollCost" style="height:260px"></div>
+          </div>
+        </div>
+        <div class="chart-row two-col">
+          <div class="chart-card">
+            <div class="chart-title">Avg Cost per Employee</div>
+            <div class="chart-container" id="chartPayrollAvgCost" style="height:260px"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">Cost per Hour</div>
+            <div class="chart-container" id="chartPayrollCostPerHour" style="height:260px"></div>
+          </div>
+        </div>
+        <div class="chart-row one-col">
+          <div class="chart-card">
+            <div class="chart-title">Payroll as % of Revenue (Payroll ÷ Revenue)</div>
+            <div class="chart-container" id="chartPayrollToRevenue" style="height:320px;min-height:320px;width:100%"></div>
+          </div>
+        </div>
+        <div id="payrollTopEmployees"></div>
+        <div id="payrollLocationSummary" style="margin-top:16px"></div>
+        <div id="payrollYearlySummary" style="margin-top:16px"></div>
+      </div>
+
+      <!-- Contractor Payments Summary -->
+      <div id="contractorPayrollSection" style="margin-top:32px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid #D97706">
+          <span style="font-size:16px;font-weight:700;color:#1E293B">Contractor Payments — Source: Intuit Payroll</span>
+          <button class="export-btn" onclick="window.PayrollPage.uploadContractorPayments()" style="font-size:11px">Upload Contractor Payments</button>
+        </div>
+        <div class="empty-state" id="contractorPayEmpty">
+          <div class="empty-state-icon">📋</div>
+          <div class="empty-state-title">No contractor payment data loaded</div>
+          <div class="empty-state-desc">Upload the Contractor Payments Excel file from Intuit Payroll.</div>
+          <button class="empty-state-btn" onclick="window.PayrollPage.uploadContractorPayments()">Upload Contractor Payments</button>
+        </div>
+        <div class="kpi-row" id="contractorPayKpiRow"></div>
+        <div id="contractorPayYearly" style="margin-top:16px"></div>
+        <div id="contractorPayTop" style="margin-top:16px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LOB FINANCIALS ==================== -->
+  <div class="page" id="page-lobFinancials">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">LOB Financials</div>
+        <div class="page-desc">Financial analysis by Line of Business — Warehouse, Traffic, Freight Forwarding</div>
+      </div>
+    </div>
+    <div id="mfLobFinancials" style="padding:0 24px 8px"></div>
+    <div class="page-content" id="lobFinancialsContent"></div>
+  </div>
+
+  <!-- ==================== ASSET MANAGEMENT ==================== -->
+  <!-- ==================== FINANCIAL PLANNING ==================== -->
+  <div class="page" id="page-fpOverview">
+    <div class="page-header"><div class="page-header-left"><div class="page-title">Financial Planning — Overview</div><div class="page-desc">Projected overview across all business units</div></div></div>
+    <div class="page-content" id="fpOverviewContent"></div>
+  </div>
+  <div class="page" id="page-fpPnl">
+    <div class="page-header"><div class="page-header-left"><div class="page-title">Financial Planning — P&L Summary</div><div class="page-desc">Projected profit & loss summary</div></div></div>
+    <div class="page-content" id="fpPnlContent"></div>
+  </div>
+  <div class="page" id="page-fpSales">
+    <div class="page-header"><div class="page-header-left"><div class="page-title">Financial Planning — Sales Breakdown</div><div class="page-desc">Projected sales analysis</div></div></div>
+    <div class="page-content" id="fpSalesContent"></div>
+  </div>
+  <div class="page" id="page-fpCogs">
+    <div class="page-header"><div class="page-header-left"><div class="page-title">Financial Planning — COGS Analysis</div><div class="page-desc">Projected cost of goods sold breakdown</div></div></div>
+    <div class="page-content" id="fpCogsContent"></div>
+  </div>
+  <div class="page" id="page-fpOpex">
+    <div class="page-header"><div class="page-header-left"><div class="page-title">Financial Planning — OPEX Tracking</div><div class="page-desc">Projected operating expense analysis</div></div></div>
+    <div class="page-content" id="fpOpexContent"></div>
+  </div>
+  <div class="page" id="page-fpAr">
+    <div class="page-header"><div class="page-header-left"><div class="page-title">Financial Planning — AR Analysis</div><div class="page-desc">Projected accounts receivable analysis</div></div></div>
+    <div class="page-content" id="fpArContent"></div>
+  </div>
+  <div class="page" id="page-fpDaysToInvoice">
+    <div class="page-header"><div class="page-header-left"><div class="page-title">Financial Planning — Days to Invoice</div><div class="page-desc">Projected cycle time targets</div></div></div>
+    <div class="page-content" id="fpDaysToInvoiceContent"></div>
+  </div>
+
+  <div class="page" id="page-monthEndClosing">
+    <div class="page-header"><div class="page-header-left"><div class="page-title">Month End Closing</div><div class="page-desc">Track and manage month-end closing checklists and tasks</div></div></div>
+    <div class="page-content" id="monthEndClosingContent"></div>
+  </div>
+
+  <div class="page" id="page-assetManagement">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">Asset Tracking</div>
+        <div class="page-desc">Manage owned and leased assets — vehicles, equipment, IT hardware, and more</div>
+      </div>
+    </div>
+    <div class="page-content" id="assetManagementContent"></div>
+  </div>
+
+  <!-- ==================== CONTRACTS ==================== -->
+  <div class="page" id="page-contracts">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">Contracts Management</div>
+        <div class="page-desc">Track vendor and client contracts</div>
+      </div>
+      <div class="page-actions">
+        <button class="save-btn" onclick="window.ContractsPage.showAddForm()" style="display:flex;align-items:center;gap:6px">
+          <span style="font-size:16px;line-height:1">+</span> Add Contract
+        </button>
+      </div>
+    </div>
+    <div class="page-content" id="contractsContent">
+      <div class="empty-state" id="contractsEmpty">
+        <div class="empty-state-icon">📄</div>
+        <div class="empty-state-title">No contracts yet</div>
+        <div class="empty-state-desc">Add your vendor and client contracts to track terms, values, and renewal dates.</div>
+        <button class="empty-state-btn" onclick="window.ContractsPage.showAddForm()">Add First Contract</button>
+      </div>
+      <div id="contractsDashboard" style="display:none">
+        <div class="kpi-row" id="contractsKpiRow"></div>
+
+        <!-- Filter tabs -->
+        <div style="display:flex;gap:4px;margin-bottom:16px">
+          <button class="contracts-filter-tab active" data-filter="all" onclick="window.ContractsPage.setFilter('all')"
+            style="padding:8px 20px;border:1px solid #E5E7EB;border-radius:8px;background:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.15s">All</button>
+          <button class="contracts-filter-tab" data-filter="vendor" onclick="window.ContractsPage.setFilter('vendor')"
+            style="padding:8px 20px;border:1px solid #E5E7EB;border-radius:8px;background:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.15s">Vendors</button>
+          <button class="contracts-filter-tab" data-filter="client" onclick="window.ContractsPage.setFilter('client')"
+            style="padding:8px 20px;border:1px solid #E5E7EB;border-radius:8px;background:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.15s">Clients</button>
+        </div>
+
+        <!-- Contracts table -->
+        <div class="chart-card" style="padding:0;overflow:hidden">
+          <table style="width:100%;border-collapse:collapse;font-size:12px">
+            <thead>
+              <tr style="border-bottom:2px solid #E5E7EB;background:#FAFAFA">
+                <th style="text-align:left;padding:12px 8px;color:#666;font-size:10px;text-transform:uppercase;letter-spacing:0.5px;width:80px">Type</th>
+                <th style="text-align:left;padding:12px 8px;color:#666;font-size:10px;text-transform:uppercase;letter-spacing:0.5px">Company</th>
+                <th style="text-align:left;padding:12px 8px;color:#666;font-size:10px;text-transform:uppercase;letter-spacing:0.5px">Contract #</th>
+                <th style="text-align:left;padding:12px 8px;color:#666;font-size:10px;text-transform:uppercase;letter-spacing:0.5px;width:110px">Start Date</th>
+                <th style="text-align:left;padding:12px 8px;color:#666;font-size:10px;text-transform:uppercase;letter-spacing:0.5px;width:110px">End Date</th>
+                <th style="text-align:right;padding:12px 8px;color:#666;font-size:10px;text-transform:uppercase;letter-spacing:0.5px;width:120px">Annual Value</th>
+                <th style="text-align:left;padding:12px 8px;color:#666;font-size:10px;text-transform:uppercase;letter-spacing:0.5px;width:90px">Status</th>
+                <th style="text-align:left;padding:12px 8px;color:#666;font-size:10px;text-transform:uppercase;letter-spacing:0.5px">Contact</th>
+                <th style="text-align:center;padding:12px 8px;color:#666;font-size:10px;text-transform:uppercase;letter-spacing:0.5px;width:50px">Docs</th>
+                <th style="text-align:center;padding:12px 8px;color:#666;font-size:10px;text-transform:uppercase;letter-spacing:0.5px;width:50px"></th>
+              </tr>
+            </thead>
+            <tbody id="contractsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contract Form Modal -->
+  <div class="modal-backdrop" id="contractFormModal">
+    <div class="modal" style="max-width:640px;max-height:90vh;overflow-y:auto">
+      <div class="modal-title" id="contractFormTitle">Add New Contract</div>
+      <div class="modal-body" style="padding:0">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:4px 0">
+          <!-- Row 1 -->
+          <div>
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Type *</label>
+            <select id="cfType" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;background:#fff">
+              <option value="vendor">Vendor</option>
+              <option value="client">Client</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Status</label>
+            <select id="cfStatus" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;background:#fff">
+              <option value="active">Active</option>
+              <option value="pending">Pending</option>
+              <option value="expired">Expired</option>
+              <option value="terminated">Terminated</option>
+            </select>
+          </div>
+          <!-- Row 2 -->
+          <div style="grid-column:1/-1">
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Company Name *</label>
+            <input type="text" id="cfCompany" placeholder="e.g. Dell Technologies" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+          </div>
+          <!-- Row 3 -->
+          <div>
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Contract Number</label>
+            <input type="text" id="cfNumber" placeholder="e.g. CNT-2024-001" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Annual Value ($)</label>
+            <input type="number" id="cfValue" placeholder="e.g. 500000" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+          </div>
+          <!-- Row 4 -->
+          <div>
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Start Date</label>
+            <input type="date" id="cfStartDate" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">End Date</label>
+            <input type="date" id="cfEndDate" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+          </div>
+          <!-- Row 5 -->
+          <div style="grid-column:1/-1">
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Description</label>
+            <textarea id="cfDescription" rows="2" placeholder="Brief description of the contract scope..." style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;resize:vertical"></textarea>
+          </div>
+          <!-- Contract Scope -->
+          <div style="grid-column:1/-1">
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Contract Scope</label>
+            <textarea id="cfScope" rows="3" placeholder="Define the scope of services, deliverables, SLAs, and key terms covered by this contract..." style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;resize:vertical"></textarea>
+          </div>
+          <!-- Row 6 - Contact -->
+          <div>
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Contact Name</label>
+            <input type="text" id="cfContactName" placeholder="John Smith" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Contact Email</label>
+            <input type="email" id="cfContactEmail" placeholder="john@company.com" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+          </div>
+          <!-- Row 7 -->
+          <div>
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Contact Phone</label>
+            <input type="tel" id="cfContactPhone" placeholder="(555) 123-4567" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Payment Terms</label>
+            <input type="text" id="cfPaymentTerms" placeholder="e.g. Net 30" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+          </div>
+          <!-- Row 8 -->
+          <div style="grid-column:1/-1;display:flex;align-items:center;gap:8px">
+            <input type="checkbox" id="cfAutoRenew" style="width:16px;height:16px;cursor:pointer">
+            <label for="cfAutoRenew" style="font-size:13px;color:#374151;cursor:pointer">Auto-renew contract</label>
+          </div>
+          <!-- Row 9 -->
+          <div style="grid-column:1/-1">
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Notes</label>
+            <textarea id="cfNotes" rows="2" placeholder="Additional notes..." style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;resize:vertical"></textarea>
+          </div>
+          <!-- Row 10: Documents -->
+          <div style="grid-column:1/-1" id="cfDocumentsSection">
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.3px">Attached Documents</label>
+            <div id="cfDocumentsList" style="display:flex;flex-direction:column;gap:4px;max-height:200px;overflow-y:auto"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="export-btn" onclick="window.ContractsPage.closeForm()">Cancel</button>
+        <button class="save-btn" onclick="window.ContractsPage.saveForm()">Save Contract</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INSURANCE & BONDS ==================== -->
+  <div class="page" id="page-insurance">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">Insurance, Bonds, Certificates & Licenses</div>
+        <div class="page-desc">Track policies, coverage, bonds, certifications, and renewal dates</div>
+      </div>
+      <div class="page-actions">
+        <button class="save-btn" onclick="window.InsurancePage.showAddForm()" style="display:flex;align-items:center;gap:6px">
+          <span style="font-size:16px;line-height:1">+</span> Add Item
+        </button>
+      </div>
+    </div>
+    <div class="page-content" id="insuranceContent">
+      <div class="empty-state" id="insuranceEmpty">
+        <div class="empty-state-icon">🛡️</div>
+        <div class="empty-state-title">No items yet</div>
+        <div class="empty-state-desc">Add insurance policies, bonds, certificates, and licenses to track coverage, premiums, and renewal dates.</div>
+        <button class="empty-state-btn" onclick="window.InsurancePage.showAddForm()">Add First Item</button>
+      </div>
+      <div id="insuranceDashboard" style="display:none">
+        <div class="kpi-row" id="insuranceKpiRow"></div>
+
+        <!-- Filter tabs -->
+        <div style="display:flex;gap:4px;margin-bottom:16px">
+          <button class="insurance-filter-tab active" data-filter="all" onclick="window.InsurancePage.setFilter('all')"
+            style="padding:8px 20px;border:1px solid #E5E7EB;border-radius:8px;background:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.15s">All</button>
+          <button class="insurance-filter-tab" data-filter="insurance" onclick="window.InsurancePage.setFilter('insurance')"
+            style="padding:8px 20px;border:1px solid #E5E7EB;border-radius:8px;background:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.15s">Insurance</button>
+          <button class="insurance-filter-tab" data-filter="bond" onclick="window.InsurancePage.setFilter('bond')"
+            style="padding:8px 20px;border:1px solid #E5E7EB;border-radius:8px;background:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.15s">Bonds</button>
+          <button class="insurance-filter-tab" data-filter="certificate" onclick="window.InsurancePage.setFilter('certificate')"
+            style="padding:8px 20px;border:1px solid #E5E7EB;border-radius:8px;background:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.15s">Certificates</button>
+          <button class="insurance-filter-tab" data-filter="license" onclick="window.InsurancePage.setFilter('license')"
+            style="padding:8px 20px;border:1px solid #E5E7EB;border-radius:8px;background:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.15s">Licenses</button>
+        </div>
+
+        <!-- Table -->
+        <div class="chart-card" style="padding:0;overflow:hidden">
+          <table style="width:100%;border-collapse:collapse;font-size:12px">
+            <thead>
+              <tr style="border-bottom:2px solid #E5E7EB;background:#FAFAFA">
+                <th style="text-align:left;padding:12px 8px;color:#666;font-size:10px;text-transform:uppercase;letter-spacing:0.5px;width:70px">Type</th>
+                <th style="text-align:left;padding:12px 8px;color:#666;font-size:10px;text-transform:uppercase;letter-spacing:0.5px">Coverage / Bond Type</th>
+                <th style="text-align:left;padding:12px 8px;color:#666;font-size:10px;text-transform:uppercase;letter-spacing:0.5px">Carrier / Surety</th>
+                <th style="text-align:left;padding:12px 8px;color:#666;font-size:10px;text-transform:uppercase;letter-spacing:0.5px">Policy / Bond #</th>
+                <th style="text-align:right;padding:12px 8px;color:#666;font-size:10px;text-transform:uppercase;letter-spacing:0.5px;width:130px">Limit / Amount</th>
+                <th style="text-align:right;padding:12px 8px;color:#666;font-size:10px;text-transform:uppercase;letter-spacing:0.5px;width:110px">Premium</th>
+                <th style="text-align:left;padding:12px 8px;color:#666;font-size:10px;text-transform:uppercase;letter-spacing:0.5px;width:105px">Effective</th>
+                <th style="text-align:left;padding:12px 8px;color:#666;font-size:10px;text-transform:uppercase;letter-spacing:0.5px;width:105px">Expiration</th>
+                <th style="text-align:left;padding:12px 8px;color:#666;font-size:10px;text-transform:uppercase;letter-spacing:0.5px;width:100px">Status</th>
+                <th style="text-align:center;padding:12px 8px;color:#666;font-size:10px;text-transform:uppercase;letter-spacing:0.5px;width:50px"></th>
+              </tr>
+            </thead>
+            <tbody id="insuranceTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Insurance / Bond Form Modal -->
+  <div class="modal-backdrop" id="insuranceFormModal">
+    <div class="modal" style="max-width:680px;max-height:90vh;overflow-y:auto">
+      <div class="modal-title" id="insFormTitle">Add Insurance Policy / Bond</div>
+      <div class="modal-body" style="padding:0">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:4px 0">
+
+          <!-- Category & Status -->
+          <div>
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Category *</label>
+            <select id="ifCategory" onchange="window.InsurancePage.onCategoryChange()" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;background:#fff">
+              <option value="insurance">Insurance Policy</option>
+              <option value="bond">Bond</option>
+              <option value="certificate">Certificate</option>
+              <option value="license">License</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Status</label>
+            <select id="ifStatus" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;background:#fff">
+              <option value="active">Active</option>
+              <option value="pending">Pending Renewal</option>
+              <option value="expired">Expired</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+
+          <!-- ═══ INSURANCE POLICY FIELDS ═══ -->
+          <div id="insFormPolicyFields" style="grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div>
+              <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Policy Type *</label>
+              <select id="ifPolicyType" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;background:#fff">
+                <option value="">— Select —</option>
+                <option value="General Liability">General Liability</option>
+                <option value="Workers Compensation">Workers Compensation</option>
+                <option value="Commercial Auto">Commercial Auto</option>
+                <option value="Property / Building">Property / Building</option>
+                <option value="Umbrella / Excess">Umbrella / Excess</option>
+                <option value="Professional Liability (E&O)">Professional Liability (E&O)</option>
+                <option value="Cyber Liability">Cyber Liability</option>
+                <option value="Directors & Officers (D&O)">Directors &amp; Officers (D&amp;O)</option>
+                <option value="Employment Practices (EPLI)">Employment Practices (EPLI)</option>
+                <option value="Inland Marine / Cargo">Inland Marine / Cargo</option>
+                <option value="Business Interruption">Business Interruption</option>
+                <option value="Crime / Fidelity">Crime / Fidelity</option>
+                <option value="Pollution / Environmental">Pollution / Environmental</option>
+                <option value="Other Insurance">Other Insurance</option>
+              </select>
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Carrier / Insurer *</label>
+              <input type="text" id="ifCarrier" placeholder="e.g. Hartford, Zurich, Travelers" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Policy Number</label>
+              <input type="text" id="ifPolicyNumber" placeholder="e.g. GL-2024-00123" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Coverage Limit ($)</label>
+              <input type="number" id="ifCoverageLimit" placeholder="e.g. 1000000" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Deductible ($)</label>
+              <input type="number" id="ifDeductible" placeholder="e.g. 5000" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Named Insured</label>
+              <input type="text" id="ifNamedInsured" placeholder="e.g. TMS Logistics LLC" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+            </div>
+            <div style="grid-column:1/-1">
+              <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Additional Insured</label>
+              <input type="text" id="ifAdditionalInsured" placeholder="e.g. Dell Technologies, building owner, etc." style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+            </div>
+            <div style="grid-column:1/-1">
+              <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Coverage Description</label>
+              <textarea id="ifCoverageDesc" rows="2" placeholder="Summary of what is covered, sub-limits, endorsements..." style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;resize:vertical"></textarea>
+            </div>
+          </div>
+
+          <!-- ═══ BOND FIELDS ═══ -->
+          <div id="insFormBondFields" style="grid-column:1/-1;display:none;grid-template-columns:1fr 1fr;gap:14px">
+            <div>
+              <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Bond Type *</label>
+              <select id="ifBondType" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;background:#fff">
+                <option value="">— Select —</option>
+                <option value="Surety Bond">Surety Bond</option>
+                <option value="Performance Bond">Performance Bond</option>
+                <option value="Bid Bond">Bid Bond</option>
+                <option value="Payment Bond">Payment Bond</option>
+                <option value="License & Permit Bond">License &amp; Permit Bond</option>
+                <option value="Customs Bond">Customs Bond</option>
+                <option value="Fidelity Bond">Fidelity Bond</option>
+                <option value="Warehouse Bond">Warehouse Bond</option>
+                <option value="Other Bond">Other Bond</option>
+              </select>
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Surety Company *</label>
+              <input type="text" id="ifSuretyCompany" placeholder="e.g. Liberty Mutual, CNA Surety" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Bond Number</label>
+              <input type="text" id="ifBondNumber" placeholder="e.g. SB-2024-456" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Bond Amount ($)</label>
+              <input type="number" id="ifBondAmount" placeholder="e.g. 500000" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Obligee (who requires the bond)</label>
+              <input type="text" id="ifObligee" placeholder="e.g. U.S. Customs, State of Texas" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Principal</label>
+              <input type="text" id="ifPrincipal" placeholder="e.g. TMS Logistics LLC" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+            </div>
+          </div>
+
+          <!-- ═══ CERTIFICATE FIELDS ═══ -->
+          <div id="insFormCertFields" style="grid-column:1/-1;display:none;grid-template-columns:1fr 1fr;gap:14px">
+            <div>
+              <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Certificate Type *</label>
+              <input type="text" id="ifCertType" placeholder="e.g. NMSDC Minority, FDA, Hub" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Company</label>
+              <input type="text" id="ifCertCompany" placeholder="e.g. TMS, QHE" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Certificate Number</label>
+              <input type="text" id="ifCertNumber" placeholder="e.g. AU01312" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Issuing Body</label>
+              <input type="text" id="ifCertIssuer" placeholder="e.g. NMSDC, FDA, State of Florida" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+            </div>
+          </div>
+
+          <!-- ═══ LICENSE FIELDS ═══ -->
+          <div id="insFormLicFields" style="grid-column:1/-1;display:none;grid-template-columns:1fr 1fr;gap:14px">
+            <div>
+              <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">License Type *</label>
+              <input type="text" id="ifLicType" placeholder="e.g. DOT Number, MC Number, SCAC Code" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Company</label>
+              <input type="text" id="ifLicCompany" placeholder="e.g. TMS, QHE" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">License Number</label>
+              <input type="text" id="ifLicNumber" placeholder="e.g. 2973824, MC-137697-P" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Issuing Authority</label>
+              <input type="text" id="ifLicIssuer" placeholder="e.g. FMCSA, CBP, State of Florida" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+            </div>
+          </div>
+
+          <!-- ═══ SHARED FIELDS ═══ -->
+          <div>
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Annual Premium ($)</label>
+            <input type="number" id="ifPremium" placeholder="e.g. 12500" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+          </div>
+          <div></div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Effective Date</label>
+            <input type="date" id="ifEffectiveDate" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Expiration Date</label>
+            <input type="date" id="ifExpirationDate" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+          </div>
+
+          <!-- Agent / Broker -->
+          <div style="grid-column:1/-1;border-top:1px solid #E5E7EB;padding-top:14px;margin-top:4px">
+            <div style="font-size:11px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px">Agent / Broker Information</div>
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Agent / Broker Name</label>
+            <input type="text" id="ifAgentName" placeholder="Jane Doe, ABC Insurance Agency" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Agent Phone</label>
+            <input type="tel" id="ifAgentPhone" placeholder="(555) 123-4567" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Agent Email</label>
+            <input type="email" id="ifAgentEmail" placeholder="agent@insurance.com" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Claims Phone</label>
+            <input type="tel" id="ifClaimsPhone" placeholder="(800) 555-0199" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+          </div>
+
+          <!-- Auto-renew & Notes -->
+          <div style="grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:4px">
+            <input type="checkbox" id="ifAutoRenew" style="width:16px;height:16px;cursor:pointer">
+            <label for="ifAutoRenew" style="font-size:13px;color:#374151;cursor:pointer">Auto-renew policy / bond</label>
+          </div>
+          <div style="grid-column:1/-1">
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Notes</label>
+            <textarea id="ifNotes" rows="2" placeholder="Endorsements, exclusions, special conditions..." style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;resize:vertical"></textarea>
+          </div>
+          <!-- Documents -->
+          <div style="grid-column:1/-1" id="ifDocumentsSection">
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.3px">Attached Documents</label>
+            <div id="ifDocumentsList" style="display:flex;flex-direction:column;gap:4px;max-height:200px;overflow-y:auto"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="export-btn" onclick="window.InsurancePage.closeForm()">Cancel</button>
+        <button class="save-btn" onclick="window.InsurancePage.saveForm()">Save</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Employee Form Modal -->
+  <div class="modal-backdrop" id="employeeFormModal">
+    <div class="modal" style="max-width:720px;max-height:90vh;overflow-y:auto">
+      <div class="modal-title" id="efTitle">Add Employee</div>
+      <input type="hidden" id="efId">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px">
+
+        <!-- Personal Info -->
+        <div style="grid-column:1/-1;font-size:11px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #E5E7EB;padding-bottom:6px">Personal Information</div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Full Name *</label>
+          <input type="text" id="efFullName" placeholder="e.g. John Smith" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Phone</label>
+          <input type="tel" id="efPhone" placeholder="(555) 123-4567" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Email</label>
+          <input type="email" id="efEmail" placeholder="john@company.com" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Date of Birth</label>
+          <input type="date" id="efDob" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">SSN (Last 4)</label>
+          <input type="text" id="efSsnLast4" maxlength="4" placeholder="1234" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div style="grid-column:1/-1">
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Address</label>
+          <input type="text" id="efAddress" placeholder="123 Main St, City, State ZIP" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+
+        <!-- Employment Details -->
+        <div style="grid-column:1/-1;font-size:11px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #E5E7EB;padding-bottom:6px;margin-top:8px">Employment Details</div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Position / Title</label>
+          <input type="text" id="efPosition" placeholder="e.g. Warehouse Manager" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Supervisor</label>
+          <select id="efSupervisor" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;background:#fff">
+            <option value="">— None —</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Departments <span style="font-weight:400;color:#9CA3AF">(max 3)</span></label>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <select id="efDepartment1" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;background:#fff">
+              <option value="">— Primary Department —</option>
+              <option value="Administration">Administration</option>
+              <option value="Executive">Executive</option>
+              <option value="FFWD">FFWD</option>
+              <option value="Finance">Finance</option>
+              <option value="IT">IT</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Operations">Operations</option>
+              <option value="Sales">Sales</option>
+              <option value="Security">Security</option>
+              <option value="Traffic">Traffic</option>
+              <option value="Warehouse">Warehouse</option>
+            </select>
+            <select id="efDepartment2" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;background:#fff">
+              <option value="">— 2nd Department (optional) —</option>
+              <option value="Administration">Administration</option>
+              <option value="Executive">Executive</option>
+              <option value="FFWD">FFWD</option>
+              <option value="Finance">Finance</option>
+              <option value="IT">IT</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Operations">Operations</option>
+              <option value="Sales">Sales</option>
+              <option value="Security">Security</option>
+              <option value="Traffic">Traffic</option>
+              <option value="Warehouse">Warehouse</option>
+            </select>
+            <select id="efDepartment3" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;background:#fff">
+              <option value="">— 3rd Department (optional) —</option>
+              <option value="Administration">Administration</option>
+              <option value="Executive">Executive</option>
+              <option value="FFWD">FFWD</option>
+              <option value="Finance">Finance</option>
+              <option value="IT">IT</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Operations">Operations</option>
+              <option value="Sales">Sales</option>
+              <option value="Security">Security</option>
+              <option value="Traffic">Traffic</option>
+              <option value="Warehouse">Warehouse</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Employment Type</label>
+          <select id="efEmploymentType" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;background:#fff">
+            <option value="">— Select —</option>
+            <option value="Full-Time">Full-Time</option>
+            <option value="Part-Time">Part-Time</option>
+            <option value="Contractor">Contractor</option>
+            <option value="Temporary">Temporary</option>
+            <option value="Intern">Intern</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Hiring Company</label>
+          <select id="efHiringCompany" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;background:#fff">
+            <option value="">— Select —</option>
+            <option value="Trade Management Solutions LP">Trade Management Solutions LP</option>
+            <option value="QHE Logistics Inc.">QHE Logistics Inc.</option>
+            <option value="QHE Logistics Mexico, S de RL de CV">QHE Logistics Mexico, S de RL de CV</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Gender</label>
+          <select id="efGender" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;background:#fff">
+            <option value="">— Select —</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Pay Type</label>
+          <select id="efPayType" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;background:#fff">
+            <option value="">— Select —</option>
+            <option value="Salary">Salary</option>
+            <option value="Hourly">Hourly</option>
+          </select>
+        </div>
+        <div style="grid-column:1/-1">
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Work Location</label>
+          <input type="text" id="efWorkLocation" placeholder="e.g. 8700 NW 36th St, Doral, FL 33166" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Status</label>
+          <select id="efStatus" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;background:#fff">
+            <option value="Active">Active</option>
+            <option value="On Leave">On Leave</option>
+            <option value="Terminated">Terminated</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Hire Date</label>
+          <input type="date" id="efHireDate" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Termination Date</label>
+          <input type="date" id="efTerminationDate" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+
+        <!-- Compensation -->
+        <div style="grid-column:1/-1;font-size:11px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #E5E7EB;padding-bottom:6px;margin-top:8px">Compensation</div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Salary / Rate ($)</label>
+          <input type="number" id="efSalary" placeholder="e.g. 55000" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Pay Frequency</label>
+          <select id="efPayFrequency" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;background:#fff">
+            <option value="">— Select —</option>
+            <option value="Weekly">Weekly</option>
+            <option value="Bi-Weekly">Bi-Weekly</option>
+            <option value="Semi-Monthly">Semi-Monthly</option>
+            <option value="Monthly">Monthly</option>
+            <option value="Hourly">Hourly</option>
+          </select>
+        </div>
+
+        <!-- Compensation & Performance (editable) -->
+        <div style="grid-column:1/-1;font-size:11px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #E5E7EB;padding-bottom:6px;margin-top:8px">Compensation &amp; Performance</div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Level</label>
+          <select id="efLevel" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;background:#fff">
+            <option value="">— Select —</option>
+            <option value="E0">E0 (Owner)</option>
+            <option value="E1">E1 (Director)</option>
+            <option value="E2">E2 (Manager)</option>
+            <option value="E3">E3 (Supervisor)</option>
+            <option value="E4">E4 (Individual)</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Performance</label>
+          <select id="efPerformance" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;background:#fff">
+            <option value="">— Select —</option>
+            <option value="H">High</option>
+            <option value="M">Mid</option>
+            <option value="L">Low</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Tenure (years)</label>
+          <input type="number" id="efTenure" step="0.1" min="0" placeholder="e.g. 3.5" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">% of Market (decimal)</label>
+          <input type="number" id="efPctOfMarket" step="0.01" min="0" max="2" placeholder="e.g. 0.95 = 95%" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Annual Salary 2023 ($)</label>
+          <input type="number" id="efAnnual2023" step="1" min="0" placeholder="e.g. 55000" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Annual Salary 2024 ($)</label>
+          <input type="number" id="efAnnual2024" step="1" min="0" placeholder="e.g. 58000" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Annual Salary 2025 ($)</label>
+          <input type="number" id="efAnnual2025" step="1" min="0" placeholder="e.g. 61000" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Market Salary ($)</label>
+          <input type="number" id="efMarketSalary" step="1" min="0" placeholder="e.g. 65000" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Bonus 2022 ($)</label>
+          <input type="number" id="efBonus2022" step="1" min="0" placeholder="e.g. 2000" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Bonus 2023 ($)</label>
+          <input type="number" id="efBonus2023" step="1" min="0" placeholder="e.g. 2500" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Bonus 2024 ($)</label>
+          <input type="number" id="efBonus2024" step="1" min="0" placeholder="e.g. 3000" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">2025 Increase % (decimal)</label>
+          <input type="number" id="efIncreasePct2025" step="0.001" min="0" max="1" placeholder="e.g. 0.05 = 5%" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+
+        <!-- Payroll / Tax Details (editable) -->
+        <div style="grid-column:1/-1;font-size:11px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #E5E7EB;padding-bottom:6px;margin-top:8px">Payroll &amp; Tax Details</div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Federal Filing Status</label>
+          <input type="text" id="efGustoFiling" placeholder="e.g. Single, Married" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Withholding Allowances</label>
+          <input type="number" id="efGustoAllowances" min="0" step="1" placeholder="e.g. 2" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Extra Withholding ($)</label>
+          <input type="number" id="efGustoExtraWithholding" min="0" step="0.01" placeholder="e.g. 50.00" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">DD Account(s)</label>
+          <input type="text" id="efGustoDd" placeholder="e.g. ....1234" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Health Insurance</label>
+          <input type="text" id="efGustoHealth" placeholder="e.g. United Medical PPO: $120.00" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Other Deductions (Name: $amount, one per line)</label>
+          <textarea id="efGustoDeductions" rows="2" placeholder="e.g. 401k: $100.00" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;resize:vertical"></textarea>
+        </div>
+
+        <!-- Emergency Contact -->
+        <div style="grid-column:1/-1;font-size:11px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #E5E7EB;padding-bottom:6px;margin-top:8px">Emergency Contact</div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Contact Name</label>
+          <input type="text" id="efEmergName" placeholder="e.g. Jane Smith" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Contact Phone</label>
+          <input type="tel" id="efEmergPhone" placeholder="(555) 987-6543" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Relationship</label>
+          <input type="text" id="efEmergRelation" placeholder="e.g. Spouse, Parent, Sibling" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div></div>
+
+        <!-- Document Checklist -->
+        <div style="grid-column:1/-1;font-size:11px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #E5E7EB;padding-bottom:6px;margin-top:8px">Document Checklist</div>
+        <div style="grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer"><input type="checkbox" id="efDoc_i9" style="accent-color:var(--accent);width:16px;height:16px"> I-9 (Employment Eligibility)</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer"><input type="checkbox" id="efDoc_w4" style="accent-color:var(--accent);width:16px;height:16px"> W-4 (Tax Withholding)</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer"><input type="checkbox" id="efDoc_offerLetter" style="accent-color:var(--accent);width:16px;height:16px"> Offer Letter</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer"><input type="checkbox" id="efDoc_nda" style="accent-color:var(--accent);width:16px;height:16px"> NDA / Confidentiality Agreement</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer"><input type="checkbox" id="efDoc_handbook" style="accent-color:var(--accent);width:16px;height:16px"> Employee Handbook Acknowledgment</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer"><input type="checkbox" id="efDoc_directDeposit" style="accent-color:var(--accent);width:16px;height:16px"> Direct Deposit Authorization</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer"><input type="checkbox" id="efDoc_driversLicense" style="accent-color:var(--accent);width:16px;height:16px"> Driver's License Copy</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer"><input type="checkbox" id="efDoc_backgroundCheck" style="accent-color:var(--accent);width:16px;height:16px"> Background Check</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer"><input type="checkbox" id="efDoc_drugTest" style="accent-color:var(--accent);width:16px;height:16px"> Drug Test</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer"><input type="checkbox" id="efDoc_nonCompete" style="accent-color:var(--accent);width:16px;height:16px"> Non-Compete Agreement</label>
+        </div>
+
+        <!-- Notes -->
+        <div style="grid-column:1/-1;margin-top:8px">
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Notes</label>
+          <textarea id="efNotes" rows="3" placeholder="Additional notes about this employee..." style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;resize:vertical"></textarea>
+        </div>
+      </div>
+      <div class="modal-actions" style="margin-top:20px">
+        <button class="export-btn" onclick="window.EmployeesPage.closeForm()">Cancel</button>
+        <button class="save-btn" onclick="window.EmployeesPage.saveForm()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONTRACTOR FILES ==================== -->
+  <div class="page" id="page-contractors">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">Contractor Files</div>
+        <div class="page-desc">Track contractor information, payments, and compliance</div>
+      </div>
+      <div class="page-actions">
+        <button class="save-btn" onclick="window.ContractorsPage.openForm()" style="display:flex;align-items:center;gap:6px">
+          <span style="font-size:16px;line-height:1">+</span> Add Contractor
+        </button>
+      </div>
+    </div>
+    <div class="page-content" id="contractorsContent">
+      <div class="empty-state">
+        <div class="empty-state-icon">📋</div>
+        <div class="empty-state-title">No Contractor Records</div>
+        <div class="empty-state-desc">Add contractor information to track payments and compliance.</div>
+        <button class="empty-state-btn" onclick="window.ContractorsPage.openForm()">+ Add Contractor</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Employee Files ==================== -->
+  <div class="page" id="page-employeesNew">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">Employee Files</div>
+        <div class="page-desc">Manage employee records across all entities</div>
+      </div>
+    </div>
+    <div class="page-content" id="employeesNewContent"></div>
+  </div>
+
+  <!-- ==================== NEW EMPLOYEE ONBOARDING ==================== -->
+  <div class="page" id="page-newEmployee">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">New Hire Onboarding</div>
+        <div class="page-desc">Manage end-to-end onboarding workflows, checklists, and notifications for new hires in the USA and Mexico</div>
+      </div>
+    </div>
+    <div class="page-content" id="newEmployeeContent"></div>
+  </div>
+
+  <div class="page" id="page-orgChart">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">Organizational Chart</div>
+        <div class="page-desc">Live org chart built from all active employees across all entities</div>
+      </div>
+    </div>
+    <div class="page-content" id="orgChartContent"></div>
+  </div>
+
+  <div class="page" id="page-employeeTermination">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">Employee Termination</div>
+        <div class="page-desc">Manage end-to-end offboarding checklists and workflows for departing employees in the USA and Mexico</div>
+      </div>
+    </div>
+    <div class="page-content" id="employeeTerminationContent"></div>
+  </div>
+
+  <!-- Contractor Form Modal -->
+  <div class="modal-backdrop" id="contractorFormModal">
+    <div class="modal" style="max-width:720px;max-height:90vh;overflow-y:auto">
+      <div class="modal-title" id="cfcTitle">Add Contractor</div>
+      <input type="hidden" id="cfcId">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px">
+
+        <!-- Contractor Info -->
+        <div style="grid-column:1/-1;font-size:11px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #E5E7EB;padding-bottom:6px">Contractor Information</div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Full Name *</label>
+          <input type="text" id="cfcFullName" placeholder="e.g. John Smith" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Status</label>
+          <select id="cfcStatus" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;background:#fff">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Phone</label>
+          <input type="tel" id="cfcPhone" placeholder="(555) 123-4567" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Email</label>
+          <input type="email" id="cfcEmail" placeholder="contractor@email.com" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div style="grid-column:1/-1">
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Address</label>
+          <input type="text" id="cfcAddress" placeholder="123 Main St, City, State ZIP" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Pay Method</label>
+          <input type="text" id="cfcPayMethod" placeholder="e.g. Direct deposit, Check" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">EIN / SSN (Last 4)</label>
+          <input type="text" id="cfcEinSsn" maxlength="4" placeholder="1234" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit">
+        </div>
+        <div style="grid-column:1/-1">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+            <input type="checkbox" id="cfcW9" style="accent-color:var(--accent);width:16px;height:16px"> W-9 on File
+          </label>
+        </div>
+
+        <!-- Payment History (read-only) -->
+        <div id="cfcPaymentSection" style="grid-column:1/-1;display:none;margin-top:8px">
+          <div style="font-size:11px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #E5E7EB;padding-bottom:6px;margin-bottom:12px">Payment History</div>
+          <div id="cfcPaymentDetails"></div>
+        </div>
+
+        <!-- Notes -->
+        <div style="grid-column:1/-1;margin-top:8px">
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Notes</label>
+          <textarea id="cfcNotes" rows="3" placeholder="Additional notes about this contractor..." style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;resize:vertical"></textarea>
+        </div>
+      </div>
+      <div class="modal-actions" style="margin-top:20px">
+        <button class="export-btn" onclick="window.ContractorsPage.closeForm()">Cancel</button>
+        <button class="save-btn" onclick="window.ContractorsPage.saveForm()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PERFORMANCE MANAGEMENT ==================== -->
+  <div class="page" id="page-performance">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">Goals Setting</div>
+        <div class="page-desc">Company goals and individual performance objectives</div>
+      </div>
+      <div class="page-actions">
+        <button class="save-btn" id="perfSaveBtn" onclick="window.PerformancePage.save()" disabled>Saved</button>
+      </div>
+    </div>
+    <div class="page-content" id="perfContent"></div>
+  </div>
+
+  <!-- ==================== COMPANY PROFILE ==================== -->
+  <div class="page" id="page-company">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">Company Profile</div>
+        <div class="page-desc">Entity details, formation, ownership, and key contacts</div>
+      </div>
+      <div class="page-actions">
+        <button class="save-btn" onclick="window.CompanyPage.toggleEdit()" id="companyEditBtn" style="display:flex;align-items:center;gap:6px">
+          <span style="font-size:14px">&#x270E;</span> Edit
+        </button>
+      </div>
+    </div>
+    <div class="page-content">
+
+      <!-- Empty state -->
+      <div id="companyEmpty" class="empty-state">
+        <div class="empty-state-icon">🏢</div>
+        <div class="empty-state-title">No Company Profile</div>
+        <div class="empty-state-desc">Add your company's legal and organizational details.</div>
+        <button class="empty-state-btn" onclick="window.CompanyPage.toggleEdit()">+ Set Up Profile</button>
+      </div>
+
+      <!-- Profile dashboard -->
+      <div id="companyDashboard" style="display:none">
+
+        <!-- Entity Tab Bar -->
+        <div id="companyEntityProfiles" style="display:none"></div>
+
+        <!-- Entity Card Area (for QHE/Trade Fleet) -->
+        <div id="companyEntityCardArea" style="display:none"></div>
+
+        <!-- TMS LP Sections -->
+        <div id="companyTmsSections">
+        <div class="chart-card" style="margin-bottom:20px">
+          <div style="font-size:13px;font-weight:700;color:#1E293B;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #E5E7EB;text-transform:uppercase;letter-spacing:0.5px">Entity Information</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px" id="companyEntityGrid"></div>
+        </div>
+
+        <!-- Ownership / Partners -->
+        <div class="chart-card" style="margin-bottom:20px">
+          <div style="font-size:13px;font-weight:700;color:#1E293B;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #E5E7EB;text-transform:uppercase;letter-spacing:0.5px">Ownership &amp; Partners</div>
+          <div id="companyOwnershipGrid"></div>
+        </div>
+
+        <!-- Related Entities -->
+        <div class="chart-card" style="margin-bottom:20px">
+          <div style="font-size:13px;font-weight:700;color:#1E293B;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #E5E7EB;text-transform:uppercase;letter-spacing:0.5px">Related Entities</div>
+          <div id="companyRelatedGrid"></div>
+        </div>
+
+        <!-- Key Contacts -->
+        <div class="chart-card" style="margin-bottom:20px">
+          <div style="font-size:13px;font-weight:700;color:#1E293B;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #E5E7EB;text-transform:uppercase;letter-spacing:0.5px">Key Contacts</div>
+          <div id="companyContactsGrid"></div>
+        </div>
+
+        <!-- Documents -->
+        <div class="chart-card" style="margin-bottom:20px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #E5E7EB">
+            <div style="font-size:13px;font-weight:700;color:#1E293B;text-transform:uppercase;letter-spacing:0.5px">Company Documents</div>
+            <button onclick="window.CompanyPage.attachDoc('tms')"
+                    style="padding:6px 12px;background:#2563EB;color:#fff;border:none;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">
+              + Attach Document
+            </button>
+          </div>
+          <div id="companyDocsList" style="display:flex;flex-direction:column;gap:4px"></div>
+        </div>
+
+      </div><!-- /companyTmsSections -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Purchase Orders -->
+  <div class="page" id="page-ordenesCompra">
+    <div class="page-header"><div class="page-header-left"><div class="page-title">Purchase Orders</div><div class="page-desc">Generate, authorize, and track purchase orders</div></div></div>
+    <div class="page-content" id="ordenesCompraContent"></div>
+  </div>
+
+  <!-- Vendors -->
+  <div class="page" id="page-vendors">
+    <div class="page-header"><div class="page-header-left"><div class="page-title">Vendors</div><div class="page-desc">Vendor master file — edit, add, upload documents, and bulk-import from Accounts Payable</div></div></div>
+    <div class="page-content" id="vendorsContent"></div>
+  </div>
+
+  <!-- Company Edit Modal -->
+  <div class="modal-backdrop" id="companyEditModal">
+    <div class="modal" style="max-width:780px;max-height:90vh;overflow-y:auto">
+      <div class="modal-title">Edit Company Profile</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px">
+
+        <!-- Entity Section -->
+        <div style="grid-column:1/-1;font-size:11px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #E5E7EB;padding-bottom:6px">Entity Information</div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Legal Name</label>
+          <input type="text" id="cpLegalName" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">DBA / Trade Name</label>
+          <input type="text" id="cpDba" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Entity Type</label>
+          <input type="text" id="cpEntityType" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">State of Formation</label>
+          <input type="text" id="cpStateOfFormation" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Formation Date</label>
+          <input type="date" id="cpFormationDate" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">EIN / Tax ID</label>
+          <input type="text" id="cpEin" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">TX Taxpayer Number</label>
+          <input type="text" id="cpTaxpayerNumber" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">SOS File Number</label>
+          <input type="text" id="cpSosFileNumber" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Registered Agent</label>
+          <input type="text" id="cpRegisteredAgent" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Franchise Tax Status</label>
+          <input type="text" id="cpFranchiseTaxStatus" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px">
+        </div>
+
+        <!-- Address Section -->
+        <div style="grid-column:1/-1;font-size:11px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #E5E7EB;padding-bottom:6px;margin-top:8px">Principal Address</div>
+        <div style="grid-column:1/-1">
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Street Address</label>
+          <input type="text" id="cpStreet" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">City</label>
+          <input type="text" id="cpCity" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div>
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">State</label>
+            <input type="text" id="cpState" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px">
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">ZIP</label>
+            <input type="text" id="cpZip" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px">
+          </div>
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Phone</label>
+          <input type="text" id="cpPhone" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Website</label>
+          <input type="text" id="cpWebsite" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px">
+        </div>
+
+        <!-- General Partner Section -->
+        <div style="grid-column:1/-1;font-size:11px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #E5E7EB;padding-bottom:6px;margin-top:8px">General Partner</div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Name</label>
+          <input type="text" id="cpGpName" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Interest %</label>
+          <input type="text" id="cpGpInterest" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px">
+        </div>
+
+        <!-- Limited Partners (textarea for multiple) -->
+        <div style="grid-column:1/-1;font-size:11px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #E5E7EB;padding-bottom:6px;margin-top:8px">Limited Partners</div>
+        <div style="grid-column:1/-1">
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Partners (one per line: Name — Interest%)</label>
+          <textarea id="cpLimitedPartners" rows="3" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;resize:vertical" placeholder="Hector Quintanar — 89.5%&#10;Gabriel Escalante — 9.5%"></textarea>
+        </div>
+
+        <!-- Related Entities (textarea) -->
+        <div style="grid-column:1/-1;font-size:11px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #E5E7EB;padding-bottom:6px;margin-top:8px">Related Entities</div>
+        <div style="grid-column:1/-1">
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Entities (one per line: Name — Type — Details)</label>
+          <textarea id="cpRelatedEntities" rows="4" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;resize:vertical" placeholder="Trade MS Company, LLC — General Partner LLC — 90% Quintanar / 10% Escalante"></textarea>
+        </div>
+
+        <!-- Key Contacts (textarea) -->
+        <div style="grid-column:1/-1;font-size:11px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #E5E7EB;padding-bottom:6px;margin-top:8px">Key Contacts</div>
+        <div style="grid-column:1/-1">
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Contacts (one per line: Name — Role — Phone — Email)</label>
+          <textarea id="cpContacts" rows="4" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;resize:vertical"></textarea>
+        </div>
+
+        <!-- Notes -->
+        <div style="grid-column:1/-1">
+          <label style="display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px">Notes</label>
+          <textarea id="cpNotes" rows="3" style="width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;resize:vertical"></textarea>
+        </div>
+
+      </div>
+      <div class="modal-actions">
+        <button class="export-btn" onclick="window.CompanyPage.closeEdit()">Cancel</button>
+        <button class="save-btn" onclick="window.CompanyPage.save()">Save Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== COST & OPEX ALLOCATION ==================== -->
+  <div class="page" id="page-allocation">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">Cost &amp; OPEX Allocation</div>
+        <div class="page-desc">Allocate COGS and OPEX accounts by Sub LOB — annual (2020–2025) and monthly (2026)</div>
+      </div>
+      <div class="page-actions" style="display:flex;gap:10px;align-items:center">
+        <select id="allocViewMode" onchange="window.AllocationPage.changeView()" style="padding:6px 12px;border:1px solid #D1D5DB;border-radius:6px;font-size:12px;color:#374151;background:#fff;cursor:pointer">
+          <option value="annual">Annual (2020–2025)</option>
+          <option value="monthly">Monthly (2026)</option>
+          <option value="all">All Periods</option>
+        </select>
+        <button id="allocSaveBtn" class="primary-btn" onclick="window.AllocationPage.save()" disabled>Saved</button>
+      </div>
+    </div>
+
+    <div id="allocSubLobTabs" style="display:flex;gap:6px;flex-wrap:wrap;padding:0 0 16px 0"></div>
+
+    <div id="allocGridContainer" style="overflow-x:auto;max-height:calc(100vh - 280px);overflow-y:auto"></div>
+
+    <!-- Payroll & Staffing Allocation -->
+    <div style="font-size:16px;font-weight:800;color:#1E293B;margin-top:28px;margin-bottom:4px;padding-bottom:8px;border-bottom:2px solid #E5E7EB">Payroll &amp; Staffing Allocation</div>
+    <div style="font-size:12px;color:#6B7280;margin-bottom:12px">Allocate employees by Sub LOB — active and inactive staff from 2020 to 2025 and monthly for 2026</div>
+
+    <div id="payrollGridContainer" style="overflow-x:auto;max-height:calc(100vh - 280px);overflow-y:auto"></div>
+  </div>
+
+  <!-- ==================== SETTINGS ==================== -->
+  <div class="page" id="page-settings">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">Settings &amp; Configuration</div>
+        <div class="page-desc">Manage account mappings, customer assignments, and thresholds</div>
+      </div>
+    </div>
+    <div class="page-content" id="settingsContent">
+      <!-- Data Sources -->
+      <div class="settings-section">
+        <div class="settings-section-header">
+          <div class="settings-section-title">Data Sources</div>
+        </div>
+        <div class="settings-section-body">
+          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px">
+            Connected data sources used across the dashboard.
+          </p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div style="border:1px solid #E5E7EB;border-radius:8px;padding:14px 16px;background:#FAFAFA">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+                <span style="font-size:18px">📊</span>
+                <span style="font-size:13px;font-weight:700;color:#1F2937">QuickBooks Online</span>
+                <span style="padding:2px 8px;border-radius:12px;font-size:10px;font-weight:600;background:#DCFCE7;color:#16A34A">Connected</span>
+              </div>
+              <div style="font-size:11px;color:#6B7280">Transaction Pro CSV exports for P&amp;L, COGS, OPEX, and Sales reporting.</div>
+              <div style="font-size:10px;color:#9CA3AF;margin-top:6px">Sections: Overview, P&amp;L Summary, Sales, COGS, OPEX</div>
+            </div>
+            <div style="border:1px solid #E5E7EB;border-radius:8px;padding:14px 16px;background:#FAFAFA">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+                <span style="font-size:18px">💰</span>
+                <span style="font-size:13px;font-weight:700;color:#1F2937">Intuit Payroll</span>
+                <span style="padding:2px 8px;border-radius:12px;font-size:10px;font-weight:600;background:#DCFCE7;color:#16A34A">Connected</span>
+              </div>
+              <div style="font-size:11px;color:#6B7280">Payroll CSV export with pay dates, gross pay, taxes, hours, and total payroll cost.</div>
+              <div style="font-size:10px;color:#9CA3AF;margin-top:6px">Sections: Payroll Analysis</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unmapped items -->
+      <div class="settings-section" id="unmappedSection" style="display:none">
+        <div class="settings-section-header">
+          <div class="settings-section-title">⚠️ Unmapped Items</div>
+        </div>
+        <div class="settings-section-body">
+          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px">
+            These accounts or classes appeared in your data but have no P&amp;L mapping. Assign them below to ensure accurate reporting.
+          </p>
+          <div class="unmapped-list" id="unmappedList"></div>
+        </div>
+      </div>
+
+      <!-- Account mapping -->
+      <div class="settings-section">
+        <div class="settings-section-header">
+          <div class="settings-section-title">Account → P&amp;L Mapping</div>
+          <div style="display:flex;gap:8px">
+            <button class="action-btn" onclick="window.SettingsPage.addAccountMapping()">+ Add Account</button>
+            <button class="export-btn" onclick="window.SettingsPage.autoSuggestAll()">✨ Auto-Suggest All</button>
+            <button class="save-btn" onclick="window.SettingsPage.saveAccountMapping()">Save Mapping</button>
+          </div>
+        </div>
+        <div class="settings-section-body">
+          <div id="accountMappingEditor"></div>
+        </div>
+      </div>
+
+      <!-- Class mapping -->
+      <div class="settings-section">
+        <div class="settings-section-header">
+          <div class="settings-section-title">Class → Customer / LOB Mapping</div>
+          <button class="save-btn" onclick="window.SettingsPage.saveClassMapping()">Save Mapping</button>
+        </div>
+        <div class="settings-section-body">
+          <div id="classMappingEditor"></div>
+        </div>
+      </div>
+
+      <!-- Thresholds -->
+      <div class="settings-section">
+        <div class="settings-section-header">
+          <div class="settings-section-title">Variance Alert Thresholds</div>
+          <button class="save-btn" onclick="window.SettingsPage.saveThresholds()">Save Thresholds</button>
+        </div>
+        <div class="settings-section-body">
+          <div id="thresholdsEditor"></div>
+        </div>
+      </div>
+
+      <!-- Error Log -->
+      <div class="settings-section">
+        <div class="settings-section-header">
+          <div class="settings-section-title">Runtime Error Log</div>
+          <div style="display:flex;gap:8px">
+            <button class="export-btn" onclick="window.SettingsPage.loadErrorLog()">Refresh</button>
+            <button class="danger-btn" onclick="window.SettingsPage.clearErrorLog()">Clear Log</button>
+          </div>
+        </div>
+        <div class="settings-section-body">
+          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px">
+            Captures JavaScript runtime errors and unhandled promise rejections. Last 200 entries stored.
+          </p>
+          <div id="errorLogContainer" style="max-height:400px;overflow-y:auto"></div>
+        </div>
+      </div>
+
+      <!-- LOB Rules -->
+      <div class="settings-section">
+        <div class="settings-section-header">
+          <div class="settings-section-title">LOB Rules Table</div>
+          <div style="display:flex;gap:8px">
+            <button class="action-btn" onclick="window.SettingsPage.addLobRule()">+ Add LOB Rule</button>
+            <button class="save-btn" onclick="window.SettingsPage.saveLobRules()">Save LOB Rules</button>
+          </div>
+        </div>
+        <div class="settings-section-body">
+          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px">
+            Defines how transactions are split by Line of Business. Each row maps a Customer/Class/Job combination to a Main LOB and Sub LOB.
+          </p>
+          <div id="lobRulesContainer" style="max-height:600px;overflow-y:auto"></div>
+        </div>
+      </div>
+
+      <!-- Reset -->
+      <div class="settings-section">
+        <div class="settings-section-header">
+          <div class="settings-section-title">Reset to Defaults</div>
+        </div>
+        <div class="settings-section-body">
+          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">
+            This will overwrite all your custom mappings and thresholds with the original defaults. This action cannot be undone.
+          </p>
+          <button class="danger-btn" onclick="window.App.confirmReset()">Reset All Settings to Defaults</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== USER MANAGEMENT ==================== -->
+  <div class="page" id="page-users">
+    <div class="page-header">
+      <div class="page-title">User Management</div>
+      <div class="page-desc">Manage system users and configure section-level access permissions</div>
+    </div>
+    <div id="usersContent"></div>
+  </div>
+
+  <!-- ==================== AUDIT LOG ==================== -->
+  <div class="page" id="page-auditLog">
+    <div class="page-header">
+      <div class="page-title">Audit Log</div>
+      <div class="page-desc">Review every data change and API call made by any user. Admin only.</div>
+    </div>
+    <div id="auditLogContent"></div>
+  </div>
+
+  <!-- ==================== GENERAL DASHBOARD ==================== -->
+  <div class="page" id="page-generalDashboard">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">General Dashboard</div>
+        <div class="page-desc">Company-wide executive summary across all business units and departments</div>
+      </div>
+      <div class="page-header-right">
+        <button class="btn" onclick="GeneralDashboardPage.exportPdf()"
+          style="padding:8px 18px;border:1px solid #2E75B6;border-radius:6px;background:#2E75B6;cursor:pointer;font-size:13px;color:#fff;display:flex;align-items:center;gap:6px;font-weight:600">
+          <span style="font-size:15px">&#128196;</span> Export to PDF
+        </button>
+      </div>
+    </div>
+    <div id="mfGeneralDashboard" style="padding:0 24px 8px"></div>
+    <div class="page-content" id="generalDashboardContent"></div>
+  </div>
+
+  <!-- ==================== COST ALLOCATION TABLES ==================== -->
+  <div class="page" id="page-costAllocation">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-title">Cost Allocation Tables</div>
+        <div class="page-desc">Configure and manage cost allocation methodologies across business units</div>
+      </div>
+    </div>
+    <div class="page-content" id="costAllocationContent"></div>
+  </div>
+
+</div><!-- end .main -->
+
+<!-- User Form Modal -->
+<div class="modal-backdrop" id="userFormModal">
+  <div class="modal-content" style="max-width:500px">
+    <div class="modal-header">
+      <div class="modal-header-title" id="ufTitle">Add User</div>
+      <button class="modal-close-btn" onclick="window.UsersPage.closeForm()">&times;</button>
+    </div>
+    <div class="modal-body" style="padding:20px">
+      <input type="hidden" id="ufId">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div style="grid-column:span 2">
+          <label style="font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">Full Name *</label>
+          <input id="ufFullName" type="text" placeholder="Enter full name" style="width:100%;padding:8px 12px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;box-sizing:border-box">
+        </div>
+        <div style="grid-column:span 2">
+          <label style="font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">Email *</label>
+          <input id="ufEmail" type="email" placeholder="user@tms-lp.com" autocomplete="off" style="width:100%;padding:8px 12px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;box-sizing:border-box">
+          <div style="font-size:10px;color:#9CA3AF;margin-top:3px">The email address is also the user's login name.</div>
+        </div>
+        <div>
+          <label style="font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">Phone</label>
+          <input id="ufPhone" type="text" placeholder="(555) 123-4567" style="width:100%;padding:8px 12px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;box-sizing:border-box">
+        </div>
+        <div>
+          <label style="font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">Department</label>
+          <input id="ufDepartment" type="text" placeholder="e.g. Finance" style="width:100%;padding:8px 12px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;box-sizing:border-box">
+        </div>
+        <div>
+          <label style="font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">Role</label>
+          <select id="ufRole" style="width:100%;padding:8px 12px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;box-sizing:border-box;background:#fff">
+            <option value="Admin">Admin</option>
+            <option value="Manager">Manager</option>
+            <option value="Analyst">Analyst</option>
+            <option value="Viewer" selected>Viewer</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">Status</label>
+          <select id="ufStatus" style="width:100%;padding:8px 12px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;box-sizing:border-box;background:#fff">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+        <div style="grid-column:span 2">
+          <label style="font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">Notes</label>
+          <textarea id="ufNotes" rows="3" placeholder="Optional notes..." style="width:100%;padding:8px 12px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;box-sizing:border-box;resize:vertical"></textarea>
+        </div>
+        <div style="grid-column:span 2">
+          <label style="font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px" id="ufPasswordLabel">Password</label>
+          <div style="position:relative">
+            <input id="ufPassword" type="password" placeholder="Leave blank to keep existing" style="width:100%;padding:8px 40px 8px 12px;border:1px solid #D1D5DB;border-radius:6px;font-size:13px;font-family:inherit;box-sizing:border-box">
+            <button type="button" onclick="window.UsersPage.togglePasswordVisibility()" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#9CA3AF;font-size:13px;padding:0" title="Show/hide password" id="ufPasswordToggle">&#128065;</button>
+          </div>
+          <div style="font-size:10px;color:#9CA3AF;margin-top:3px" id="ufPasswordHint">Leave blank to keep the existing password when editing.</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
+        <button onclick="window.UsersPage.closeForm()" style="padding:8px 20px;border-radius:6px;border:1px solid #D1D5DB;background:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">Cancel</button>
+        <button onclick="window.UsersPage.saveForm()" style="padding:8px 20px;border-radius:6px;border:none;background:#2E75B6;color:#fff;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">Save User</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- User Permissions Modal -->
+<div class="modal-backdrop" id="userPermissionsModal">
+  <div class="modal-content" style="max-width:640px;max-height:85vh;display:flex;flex-direction:column">
+    <div class="modal-header">
+      <div>
+        <div class="modal-header-title">Access Permissions</div>
+        <div style="font-size:12px;color:#6B7280;margin-top:2px"><span id="upUserName">—</span> · <span id="upUserRole">—</span></div>
+      </div>
+      <button class="modal-close-btn" onclick="window.UsersPage.closePermissions()">&times;</button>
+    </div>
+    <input type="hidden" id="upUserId">
+    <div style="display:flex;gap:8px;padding:12px 20px;background:#F8FAFC;border-bottom:1px solid #E5E7EB">
+      <button onclick="window.UsersPage.selectAll()" style="padding:5px 12px;border-radius:5px;border:1px solid #D1D5DB;background:#fff;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">Select All</button>
+      <button onclick="window.UsersPage.deselectAll()" style="padding:5px 12px;border-radius:5px;border:1px solid #D1D5DB;background:#fff;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">Deselect All</button>
+      <button onclick="window.UsersPage.applyRoleDefaults()" style="padding:5px 12px;border-radius:5px;border:1px solid #2E75B6;background:#EFF6FF;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;color:#2E75B6">Apply Role Defaults</button>
+    </div>
+    <div class="modal-body" style="padding:16px 20px;overflow-y:auto;flex:1">
+      <div id="upPermissionsGrid"></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid #E5E7EB;background:#F8FAFC">
+      <button onclick="window.UsersPage.closePermissions()" style="padding:8px 20px;border-radius:6px;border:1px solid #D1D5DB;background:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">Cancel</button>
+      <button onclick="window.UsersPage.savePermissions()" style="padding:8px 20px;border-radius:6px;border:none;background:#2E75B6;color:#fff;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">Save Permissions</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== GLOBAL UI ELEMENTS ===== -->
+<div class="spinner-overlay" id="spinnerOverlay">
+  <div class="spinner"></div>
+</div>
+
+<!-- Confirm modal (used for reset) -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal">
+    <div class="modal-title" id="modalTitle">Confirm</div>
+    <div class="modal-body"  id="modalBody"></div>
+    <div class="modal-actions">
+      <button class="export-btn" onclick="window.App.closeModal()">Cancel</button>
+      <button class="danger-btn" id="modalConfirmBtn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ===== SCRIPTS ===== -->
+<!-- Plotly.js — bundled locally (offline-safe) -->
+<script src="js/vendor/plotly.min.js"></script>
+<!-- d3-org-chart stack — bundled locally (offline-safe, load order matters) -->
+<script src="js/vendor/d3.min.js"></script>
+<script src="js/vendor/d3-flextree.js"></script>
+<script src="js/vendor/d3-org-chart.min.js"></script>
+<!-- html2canvas — used by Strategic Planning page image export -->
+<script src="js/vendor/html2canvas.min.js"></script>
+<!-- App code -->
+<script src="js/charts.js"></script>
+<script src="js/monthFilter.js"></script>
+<script src="js/tables.js"></script>
+<script src="js/alerts.js"></script>
+<script src="js/api.js"></script>
+<script src="js/pages/overview.js"></script>
+<script src="js/pages/overviewMain.js"></script>
+<script src="js/pages/strategic.js"></script>
+<script src="js/pages/pnl.js"></script>
+<script src="js/pages/pnlMain.js"></script>
+<script src="js/pages/salesBreakdown.js"></script>
+<script src="js/pages/sales.js"></script>
+<script src="js/pages/salesLandstar.js"></script>
+<script src="js/pages/cogs.js"></script>
+<script src="js/pages/opex.js"></script>
+<script src="js/pages/arAnalysis.js"></script>
+<script src="js/pages/daysToInvoice.js"></script>
+<script src="js/pages/businessVolumes.js"></script>
+<script src="js/pages/lobVolumes.js"></script>
+<script src="js/pages/otrLoads.js"></script>
+<script src="js/pages/customerVolumes.js"></script>
+<script src="js/pages/partnerDistribution.js"></script>
+<script src="js/pages/minorityReport.js"></script>
+<script src="js/pages/roundRockWhPnl.js"></script>
+<script src="js/pages/trafficOtrPnl.js"></script>
+<script src="js/pages/taxReturns.js"></script>
+<script src="js/pages/monthEndClosing.js"></script>
+<script src="js/pages/balanceSheet.js"></script>
+<script src="js/pages/bodPresentations.js"></script>
+<script src="js/pages/financialPlanning.js"></script>
+<script src="js/pages/assetManagement.js"></script>
+<script src="js/pages/pto.js"></script>
+<script src="js/pages/nomina.js"></script>
+<script src="js/pages/payroll.js"></script>
+<script src="js/pages/lobFinancials.js"></script>
+<script src="js/pages/contracts.js"></script>
+<script src="js/pages/insurance.js"></script>
+<script src="js/pages/compliance.js"></script>
+<script src="js/pages/oshaCompliance.js"></script>
+<script src="js/pages/fdaCompliance.js"></script>
+<script src="js/pages/fiveSCompliance.js"></script>
+<script src="js/pages/employees.js"></script>
+<script src="js/pages/contractors.js"></script>
+<script src="js/pages/employeesNew.js"></script>
+<script src="js/pages/newEmployee.js"></script>
+<script src="js/pages/orgChart.js"></script>
+<script src="js/pages/employeeTermination.js"></script>
+<script src="js/pages/performance.js"></script>
+<script src="js/pages/company.js"></script>
+<script src="js/pages/allocation.js"></script>
+<script src="js/pages/generalDashboard.js"></script>
+<script src="js/pages/costAllocation.js"></script>
+<script src="js/pages/settings.js"></script>
+<script src="js/pages/users.js"></script>
+<script src="js/pages/auditLog.js"></script>
+<script src="js/pages/ordenesCompra.js"></script>
+<script src="js/pages/vendors.js"></script>
+<script src="js/nav-toggle.js"></script>
+<script src="js/main.js"></script>
+
+<!-- ═══ MODAL: Purchase Order ═══ -->
+<div class="modal-backdrop" id="ocModal" style="z-index:950">
+<div class="modal" style="width:760px;max-width:95vw;max-height:92vh;overflow-y:auto">
+  <h2 style="font-size:16px;font-weight:700;color:#1E293B;margin-bottom:16px">Purchase Order</h2>
+  <input type="hidden" id="oc_id">
+  <input type="hidden" id="oc_applicant_type" value="employee">
+  <input type="hidden" id="oc_approver_name">
+  <input type="hidden" id="oc_approver_email">
+
+  <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;margin-bottom:8px">
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Applicant</label>
+      <select id="oc_solicitante" onchange="OrdenesCompraPage.onApplicantChange()" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px;background:#fff">
+        <option value="">— Select applicant —</option>
+      </select></div>
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Email</label>
+      <input id="oc_email" readonly style="width:100%;padding:7px 8px;border:1px solid #E2E8F0;border-radius:5px;font-size:12px;background:#F8FAFC"></div>
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Department</label>
+      <input id="oc_area" readonly style="width:100%;padding:7px 8px;border:1px solid #E2E8F0;border-radius:5px;font-size:12px;background:#F8FAFC"></div>
+  </div>
+  <div id="oc_approver_note" style="font-size:10px;color:#94A3B8;margin-bottom:14px;padding:4px 2px">Pick an applicant to auto-fill the supervisor/approver.</div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Request date</label>
+      <input id="oc_fecha" type="date" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px"></div>
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Priority</label>
+      <select id="oc_prioridad" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px">
+        <option value="normal">Normal</option><option value="urgente">Urgent</option>
+      </select></div>
+  </div>
+
+  <div style="font-size:11px;font-weight:600;color:#1E293B;margin-bottom:6px;padding-top:8px;border-top:1px solid #E2E8F0">VENDOR</div>
+  <div style="display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:10px">
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Vendor</label>
+      <select id="oc_proveedor" onchange="OrdenesCompraPage.onVendorChange()" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px;background:#fff">
+        <option value="">— Select vendor —</option>
+      </select></div>
+  </div>
+  <div id="oc_vendor_freeform_row" style="display:none;margin-bottom:10px">
+    <label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Vendor name (ad-hoc)</label>
+    <input id="oc_proveedor_freeform" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px" placeholder="Type vendor name">
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Tax ID / RFC / EIN</label>
+      <input id="oc_prov_rfc" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px"></div>
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Contact</label>
+      <input id="oc_prov_contacto" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px"></div>
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Phone</label>
+      <input id="oc_prov_tel" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px"></div>
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Vendor email</label>
+      <input id="oc_prov_email" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px"></div>
+  </div>
+
+  <div style="font-size:11px;font-weight:600;color:#1E293B;margin-bottom:6px;padding-top:8px;border-top:1px solid #E2E8F0">ITEMS</div>
+  <div id="oc_items_container"></div>
+
+  <div style="display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:10px;margin-top:10px">
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Justification / Reason for purchase</label>
+      <textarea id="oc_justificacion" rows="2" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px;font-family:inherit;resize:vertical"></textarea></div>
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Additional notes</label>
+      <textarea id="oc_notas" rows="2" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px;font-family:inherit;resize:vertical"></textarea></div>
+  </div>
+
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">
+    <button onclick="OrdenesCompraPage.closeForm()" style="padding:8px 16px;background:#F1F5F9;color:#475569;border:1px solid #E2E8F0;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer">Cancel</button>
+    <button onclick="OrdenesCompraPage.save()" style="padding:8px 16px;background:#2563EB;color:#fff;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer">Save</button>
+  </div>
+</div>
+</div>
+
+<!-- ═══ MODAL: Vendor ═══ -->
+<div class="modal-backdrop" id="vendorModal" style="z-index:950">
+<div class="modal" style="width:820px;max-width:95vw;max-height:92vh;overflow-y:auto">
+  <h2 id="vendorModalTitle" style="font-size:16px;font-weight:700;color:#1E293B;margin-bottom:16px">Vendor</h2>
+  <input type="hidden" id="v_id">
+
+  <div style="font-size:11px;font-weight:600;color:#1E293B;margin-bottom:6px">IDENTITY</div>
+  <div style="display:grid;grid-template-columns:2fr 2fr 1fr;gap:10px;margin-bottom:10px">
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Name (doing business as) *</label>
+      <input id="v_name" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px" placeholder="Vendor display name"></div>
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Legal name</label>
+      <input id="v_legal_name" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px"></div>
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Status</label>
+      <select id="v_status" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px;background:#fff">
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+      </select></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px">
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Tax ID / RFC / EIN</label>
+      <input id="v_tax_id" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px"></div>
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Tax classification</label>
+      <select id="v_tax_classification" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px;background:#fff">
+        <option value="">—</option>
+        <option value="US_1099">US — 1099 contractor</option>
+        <option value="US_CORP">US — Corporation</option>
+        <option value="US_LLC">US — LLC</option>
+        <option value="US_EXEMPT">US — Tax exempt</option>
+        <option value="MX_PM">MX — Persona Moral</option>
+        <option value="MX_PF">MX — Persona Física</option>
+        <option value="MX_RIF">MX — Régimen de Incorporación Fiscal</option>
+        <option value="FOREIGN">Foreign / Other</option>
+      </select></div>
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Currency</label>
+      <input id="v_currency" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px" placeholder="USD"></div>
+  </div>
+
+  <div style="font-size:11px;font-weight:600;color:#1E293B;margin-bottom:6px;padding-top:8px;border-top:1px solid #E2E8F0">CONTACT</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Contact name</label>
+      <input id="v_contact_name" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px"></div>
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Email</label>
+      <input id="v_email" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px"></div>
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Phone</label>
+      <input id="v_phone" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px"></div>
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Website</label>
+      <input id="v_website" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px" placeholder="https://…"></div>
+  </div>
+
+  <div style="font-size:11px;font-weight:600;color:#1E293B;margin-bottom:6px;padding-top:8px;border-top:1px solid #E2E8F0">ADDRESS</div>
+  <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:10px">
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Address line 1</label>
+      <input id="v_address_line1" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px"></div>
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Address line 2</label>
+      <input id="v_address_line2" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px"></div>
+  </div>
+  <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:14px">
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">City</label>
+      <input id="v_city" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px"></div>
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">State</label>
+      <input id="v_state" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px"></div>
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Postal code</label>
+      <input id="v_postal_code" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px"></div>
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Country</label>
+      <input id="v_country" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px"></div>
+  </div>
+
+  <div style="font-size:11px;font-weight:600;color:#1E293B;margin-bottom:6px;padding-top:8px;border-top:1px solid #E2E8F0">PAYMENT</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-bottom:14px">
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Bank</label>
+      <input id="v_bank_name" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px"></div>
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Account #</label>
+      <input id="v_bank_account" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px"></div>
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Routing / ABA / CLABE</label>
+      <input id="v_bank_routing" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px"></div>
+    <div><label style="display:block;font-size:10px;font-weight:600;color:#64748B;text-transform:uppercase;margin-bottom:3px">Payment terms</label>
+      <input id="v_payment_terms" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px" placeholder="Net 30, COD, Prepay…"></div>
+  </div>
+
+  <div style="font-size:11px;font-weight:600;color:#1E293B;margin-bottom:6px;padding-top:8px;border-top:1px solid #E2E8F0">NOTES</div>
+  <div style="margin-bottom:14px">
+    <textarea id="v_notes" rows="2" style="width:100%;padding:7px 8px;border:1px solid #D1D5DB;border-radius:5px;font-size:12px;font-family:inherit;resize:vertical" placeholder="Internal notes"></textarea>
+  </div>
+
+  <div style="font-size:11px;font-weight:600;color:#1E293B;margin-bottom:6px;padding-top:8px;border-top:1px solid #E2E8F0;display:flex;justify-content:space-between;align-items:center">
+    <span>DOCUMENTS <span style="font-weight:400;color:#94A3B8;font-size:10px">· W-9, Constancia de Situación Fiscal, contracts, insurance, etc.</span></span>
+    <button onclick="VendorsPage.uploadDoc()" style="padding:6px 12px;background:#16A34A;color:#fff;border:none;border-radius:5px;font-size:11px;font-weight:600;cursor:pointer">+ Upload Document</button>
+  </div>
+  <div id="v_docs_list" style="margin-bottom:18px"></div>
+
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">
+    <button onclick="VendorsPage.closeForm()" style="padding:8px 16px;background:#F1F5F9;color:#475569;border:1px solid #E2E8F0;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer">Close</button>
+    <button onclick="VendorsPage.save()" style="padding:8px 16px;background:#2563EB;color:#fff;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer">Save Vendor</button>
+  </div>
+</div>
+</div>
+</body>
+</html>

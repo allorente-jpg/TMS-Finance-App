@@ -1,0 +1,42 @@
+﻿Customer,Main LOB,Sub LOB,Job,Class,Memo,Description
+DELL USA,Warehouse,   1DD Accesorials,1DD C -  DELL 1DD:1DD C,RETAIL-DELL:1DD DELL,Extract Documents,"Miami Warehouse services (Labelling, segregation, palletizing, handlling, dta extraction, BOL)"
+DELL USA,Warehouse,   1DD Accesorials,1DD C -  DELL 1DD:1DD C,RETAIL-DELL:1DD DELL,Issue Non Standard BOL,
+DELL USA,Warehouse,   1DD Accesorials,1DD C -  DELL 1DD:1DD C,RETAIL-DELL:1DD DELL,Label Provisioning and Application,
+DELL USA,Warehouse,   1DD Accesorials,1DD C -  DELL 1DD:1DD C,RETAIL-DELL:1DD DELL,Data Extraction and Validation,
+DELL USA,Warehouse,   1DD Accesorials,1DD C -  DELL 1DD:1DD C,RETAIL-DELL:1DD DELL,Warehouse Handling,
+DELL USA,Warehouse,   1DD Accesorials,1DD C -  DELL 1DD:1DD C,RETAIL-DELL:1DD DELL,Pallet Sort and Repositioning,
+DELL USA,Warehouse,   1DD In/Out / Trailer Unload,1DD C -  DELL 1DD:1DD C - DELL RETURN,RETAIL-DELL:1DD DELL,In/Out,"Miami Warehouse services (Loading, offlkioading, In, Out))"
+DELL USA,Warehouse,   1DD In/Out / Trailer Unload,1DD C -  DELL 1DD:1DD C - DELL RETURN,RETAIL-DELL:1DD DELL,Trailer Unlaod,
+DELL USA,Traffic,   1DD Traffic USA,1DD C -  DELL 1DD:1DD C - DELL RETURN,RETAIL-DELL:1DD DELL,Line Haul,"Line Haul OTR (BNA, ELP and PVA to Miami FL, including fuel surcharge)"
+DELL USA,Traffic,   1DD Traffic USA,1DD C -  DELL 1DD:1DD C - DELL RETURN,RETAIL-DELL:1DD DELL,Fuel,
+DELL USA,Traffic,   1DD Last Mile,1DD C -  DELL 1DD:1DD C,RETAIL-DELL:1DD DELL,Local Delivery,Miami Last mile (Local deliveries Miami)
+DELL USA,FFWD,   1DD DELL Batteries Transportation,DAO  D - DELL04,DDU-DELL,Air Freight,International Air Shipments  Puerto Rico to Caribean Hazmat
+DELL MEX,Traffic,   DELL Mexico Mount Juliet to Mexico,DELL MEXICO SA DE CV,DMX,"Origin: Nashville,TN",International Linehaul OTR BNA to Mexicio (including fuel surcharge)
+DELL MEX,Traffic,   DELL Mexico Ciudad Juarez to Mexico,DELL MEXICO SA DE CV,DMX,Origin: Ciudad Juarez,International Linehaul OTR Juarez to Mexicio (including fuel surcharge)
+DELL USA,Warehouse,   Austin WH Rent,DAO  C - DELL DAO001:DAO  C - SLC AUSTIN,AUS WHSE,Space Lease,Austin Warehouse rental
+DELL USA,Warehouse,   Austin WH Services,DAO  C - DELL DAO001:DAO  C - SLC AUSTIN,AUS WHSE,OPEX,"Austin Warehouse services (Labelling, segregation, palletizing, handlling, BOL)"
+DELL USA,Warehouse,   Austin WH Services,DAO  C - DELL DAO001:DAO  C - SLC AUSTIN,AUS WHSE,Indirect Labor,
+DELL USA,Warehouse,   Austin WH Equipment,DAO  C - DELL DAO001:DAO  C - SLC AUSTIN,AUS WHSE,Equipment,Austin Warehouse equipment
+DELL USA,Warehouse,   Austin WH Security,DAO  C - DELL DAO001:DAO  C - SLC AUSTIN,AUS WHSE,Interior Security,Austin Warehouse security
+DELL USA,Traffic,   Austin WH Last Mile,DAO  C - DELL DAO001:DAO  C - SLC AUSTIN,AUS WHSE,SHUTTLES,Austin Last Mile
+CCA,FFWD,   CCA - LATAM,CCA,CCA,,Other non DELL Customers
+DELL USA,Warehouse,   Miami WH 2T,DAO  C - DELL DAO001,2T,,
+DELL USA,FFWD,   DELL DAO Projects,DAO  C - DELL DAO001,DDU-DELL,,International Shipments from Miami to Latam for DELL
+DELL MEX,Traffic,   DELL Mexio GPO.  ESCALANTE AGENCIAS,DIST C - PROVA - EMC,DMX,,Commissions Grupo Escalante for white glove project
+DELL MEX,Traffic,   DELL Mexico WG PROVA - EMC,DIST C - PROVA - EMC,DMX,Project Management,Commissions PROVA for white glove project
+DELL MEX,Traffic,   EMC Computer Systems Mexico City,FFW C - EMC Computer Systems Mexico City,DMX,,Spare parts transportation Mexico to USA
+CCA,FFWD,   RITTAL / PILLAR,FFW - MEXICO:FFW C - RITTAL,Freight Forwarding Svcs,,OTR International Services
+RAMINTRANS,Warehouse,  Miami WH GRUPO RAMINATRANS,TRAN C - GRUPO RAMINATRANS,Freight Forwarding Svcs,,Warehouse services
+RAMINTRANS,Warehouse,  Miami WH KEYSPORT,,Freight Forwarding Svcs,,Warehouse services
+RAMINTRANS,Warehouse,  Miami WH OUTDOOR EMPIRE,TRAN C - OUTDOOR EMPIRE,Freight Forwarding Svcs,,Warehouse services
+RAMINTRANS,Warehouse,  Miami WH DUTIES AND TAXES,TRAN C - OUTDOOR EMPIRE,Freight Forwarding Svcs,Duties and Taxes,Warehouse services
+MEXILINK,Warehouse,  Miami WH FRIDA / MEXLINK,"TRAN C - MEXILINK, INC.",Freight Forwarding Svcs,,Warehouse services
+MEXILINK,Warehouse,  Miami WH MEXLINK Direct TMS,"TRAN C - MEXILINK, INC.",Freight Forwarding Svcs,,Warehouse services
+TSS,Warehouse,  Austin WH Consuela,AUS WHSE:CONSUELA LLC,AUS WHSE,,Warehouse services
+COS LOG,Warehouse,   Miami WH COS LOGISTICS INC,TRAN C - COS LOGISTICS INC,Freight Forwarding Svcs,,Warehouse services
+TSS,Warehouse,  Austin WH TSS,TRAN C - TSS,AUS WHSE,,Warehouse services
+BROXEL,Warehouse,  Miami WH SERVICIOS BROXEL S A P I DE CV,FFW C - SERVICIOS BROXEL S A P I DE CV,Transportation,,Credit Card packaging distribution USA
+LANDSTAR,Other,  Other Landstar Projects,TRAN C - Landstar Global Logistics,Freight Forwarding Svcs,,Customs Brokerage and international transportation services via Landstar
+D&T,FFWD,   1DD DELL Batteries Duties and Taxes,DAO  D - DELL04,DDU-DELL,Duties and Taxes,International Air Shipments  Puerto Rico to Caribean Dutoes and taxes
+D&T,FFWD,   DELL DAO Duties and Taxes,DAO  C - DELL DAO001,DDU-DELL,Duties and Taxes,International Shipments from Miami to Latam for DELL
+DELL MEX,Traffic,   Mexico White Glove,,TMSMX,,DELL Mexico white glove transportation services billed via TMSMX class

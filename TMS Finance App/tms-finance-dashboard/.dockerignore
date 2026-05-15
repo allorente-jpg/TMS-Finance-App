@@ -1,0 +1,33 @@
+# Ignore everything that doesn't belong in the Cloud Run image
+.git/
+.gitignore
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+node_modules/
+dist/
+build/
+*.spec
+tests/
+*.md
+!CLAUDE.md
+
+# Local data — never bake user data into the image
+~/.tms-finance/
+*.csv
+*.xlsx
+*.pdf
+*.docx
+*.db
+*.sqlite
+*.sqlite-*
+
+# Editor + IDE
+.idea/
+.vscode/

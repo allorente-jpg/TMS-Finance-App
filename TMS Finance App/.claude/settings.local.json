@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m pytest tests/ -v)",
+      "Bash(python3 -m pytest tests/ -v --tb=short)",
+      "Bash(python3 smoke_test.py \"../2024 Transactions Transaction Pro.csv\" \"../2025 Transactions Transaction Pro.csv\")",
+      "Bash(ls -lt \"/Users/alejandrollorente/Desktop/TMS Finance App/\"*2025*)"
+    ]
+  }
+}

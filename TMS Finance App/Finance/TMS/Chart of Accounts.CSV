@@ -1,0 +1,298 @@
+Account,Subaccount,Type,Currency
+Investment Account,Investment Account,Bank,USD
+PNC Business Checking Account,PNC Business Checking Account,Bank,USD
+PNC Business Money Market,PNC Business Money Market,Bank,USD
+PNC DMX Mex LH TMS-LP,PNC DMX Mex LH TMS-LP,Bank,USD
+Wells Fargo Bank 2,Wells Fargo Bank 2,Bank,USD
+Wells Fargo Money Market,Wells Fargo Money Market,Bank,USD
+Wells Fargo PPE,Wells Fargo PPE,Bank,USD
+Accounts Receivable,Accounts Receivable,Accounts Receivable,USD
+QHE,QHE,Accounts Receivable,USD
+A/R - Insurance Claims,A/R - Insurance Claims,Other Current Asset,USD
+A/R - QHE Logistics,A/R - QHE Logistics,Other Current Asset,USD
+A/R Contra,A/R Contra,Other Current Asset,USD
+A/R Prova,A/R Prova,Other Current Asset,USD
+AM Express Services Loan,AM Express Services Loan,Other Current Asset,USD
+Customer Temporary Items,Customer Temporary Items,Other Current Asset,USD
+Employee Loans,Employee Loans,Other Current Asset,USD
+Employee Loans,Loans,Other Current Asset,USD
+Employee Loans,Petty Cash,Other Current Asset,USD
+GES Mexico Intracompany,GES Mexico Intracompany,Other Current Asset,USD
+Inventory Asset,Inventory Asset,Other Current Asset,USD
+Loan to PROVA,Loan to PROVA,Other Current Asset,USD
+N/R Hector Quintanar Stocks,N/R Hector Quintanar Stocks,Other Current Asset,USD
+N/R QHE Mexico,N/R QHE Mexico,Other Current Asset,USD
+Payroll Tax Overpayment,Payroll Tax Overpayment,Other Current Asset,USD
+Prepaid Health Insurance,Prepaid Health Insurance,Other Current Asset,USD
+Secirity Deposit,Secirity Deposit,Other Current Asset,USD
+Secirity Deposit,AUS Warehouse Security Deposit,Other Current Asset,USD
+Secirity Deposit,MIA Warehouse Security Deposit,Other Current Asset,USD
+Undeposited Funds,Undeposited Funds,Other Current Asset,USD
+Accum Depreciation,Accum Depreciation,Fixed Asset,USD
+Austin Warehouse Equipment,Austin Warehouse Equipment,Fixed Asset,USD
+Austin WH Leasehold Improvement,Austin WH Leasehold Improvement,Fixed Asset,USD
+Computers,Computers,Fixed Asset,USD
+Furniture and Equip.,Furniture and Equip.,Fixed Asset,USD
+Miami Warehouse Equipment,Miami Warehouse Equipment,Fixed Asset,USD
+Miami WH Leasehold improvements,Miami WH Leasehold improvements,Fixed Asset,USD
+Office Furniture Assets,Office Furniture Assets,Fixed Asset,USD
+Telephone System,Telephone System,Fixed Asset,USD
+Vehicles and heavy equipment,Vehicles and heavy equipment,Fixed Asset,USD
+Accum Amortization,Accum Amortization,Other Asset,USD
+Deposit receivable,Deposit receivable,Other Asset,USD
+GES Mexico IntracompanyDUP,GES Mexico IntracompanyDUP,Other Asset,USD
+Goodwill,Goodwill,Other Asset,USD
+Accounts Payable,Accounts Payable,Accounts Payable,USD
+Accounts Payable - MXN,Accounts Payable - MXN,Accounts Payable,MXN
+American Express Corporate,American Express Corporate,Credit Card,USD
+PNC - ALEJANDRO LLORENTE,PNC - ALEJANDRO LLORENTE,Credit Card,USD
+Wells Fargo LOC $75K,Wells Fargo LOC $75K,Credit Card,USD
+A/P Contra,A/P Contra,Other Current Liability,USD
+Accruals - Costs / Expenses,Accruals - Costs / Expenses,Other Current Liability,USD
+Cash Flow Line of Credit PNC,Cash Flow Line of Credit PNC,Other Current Liability,USD
+GES Returns Mexico - Loan,GES Returns Mexico - Loan,Other Current Liability,USD
+Insurance Claims,Insurance Claims,Other Current Liability,USD
+Insurance Claims,Future Insurance Claims,Other Current Liability,USD
+International Taxes,International Taxes,Other Current Liability,USD
+International Taxes,Import - Export Tax,Other Current Liability,USD
+International Taxes,Tax retention,Other Current Liability,USD
+Loan from Shareholders,Loan from Shareholders,Other Current Liability,USD
+Loan from Shareholders,Hector Quintanar,Other Current Liability,USD
+N/P PPP Loan,N/P PPP Loan,Other Current Liability,USD
+N/P QHE Logistics,N/P QHE Logistics,Other Current Liability,USD
+Payroll Liabilities,Payroll Liabilities,Other Current Liability,USD
+Payroll Liabilities,940 tax,Other Current Liability,USD
+Payroll Liabilities,941 taxes,Other Current Liability,USD
+Payroll Liabilities,FL tax,Other Current Liability,USD
+Payroll Liabilities,Health Insurance,Other Current Liability,USD
+Payroll Liabilities,TWC tax,Other Current Liability,USD
+Payroll Liabities,Payroll Liabities,Other Current Liability,USD
+Payroll Liabities,Child Support,Other Current Liability,USD
+Payroll Liabities,Health Insurance,Other Current Liability,USD
+QHE Logistics Mexico Loan,QHE Logistics Mexico Loan,Other Current Liability,USD
+Sales Tax Payable,Sales Tax Payable,Other Current Liability,USD
+Unearned Revenue,Unearned Revenue,Other Current Liability,USD
+Line of Credit Liability,Line of Credit Liability,Long Term Liability,USD
+N/P Gabriel Escalante,N/P Gabriel Escalante,Long Term Liability,USD
+N/P Marlin,N/P Marlin,Long Term Liability,USD
+N/P PNC Commercial Loan 2742,N/P PNC Commercial Loan 2742,Long Term Liability,USD
+N/P PNC LOC 2311,N/P PNC LOC 2311,Long Term Liability,USD
+N/P PNC LOC 7854,N/P PNC LOC 7854,Long Term Liability,USD
+PPP Loan,PPP Loan,Long Term Liability,USD
+WH Equipment Loan,WH Equipment Loan,Long Term Liability,USD
+Opening Bal Equity,Opening Bal Equity,Equity,USD
+Owner's Capital,Owner's Capital,Equity,USD
+Partner Five G. Escalante,Partner Five G. Escalante,Equity,USD
+Partner Five G. Escalante Draw,Partner Five G. Escalante Draw,Equity,USD
+Partner Four Clarke,Partner Four Clarke,Equity,USD
+Partner Four Clarke Draw,Partner Four Clarke Draw,Equity,USD
+Partner One TMS LLC,Partner One TMS LLC,Equity,USD
+Partner One TMS LLC Draw,Partner One TMS LLC Draw,Equity,USD
+Partner Three J. Escalante,Partner Three J. Escalante,Equity,USD
+Partner Three J. Escalante Draw,Partner Three J. Escalante Draw,Equity,USD
+Partner Two Quintanar,Partner Two Quintanar,Equity,USD
+Partner Two Quintanar Draw,Partner Two Quintanar Draw,Equity,USD
+Retained Earnings,Retained Earnings,Equity,USD
+Suspense,Suspense,Equity,USD
+Cash,Cash,Income,USD
+Discounts,Discounts,Income,USD
+EMC,EMC,Income,USD
+Multimedia,Multimedia,Income,USD
+Product Revenue,Product Revenue,Income,USD
+Reimbursed Expenses - Income,Reimbursed Expenses - Income,Income,USD
+Service Revenue,Service Revenue,Income,USD
+Vendor Refunds,Vendor Refunds,Income,USD
+Cost of Goods Sold,Cost of Goods Sold,Cost of Goods Sold,USD
+Customs Brokerage Services,Customs Brokerage Services,Cost of Goods Sold,USD
+Prof. Trasnp Guard Services,Prof. Trasnp Guard Services,Cost of Goods Sold,USD
+Project Related Costs,Project Related Costs,Cost of Goods Sold,USD
+Project Related Costs,Outside Consultants,Cost of Goods Sold,USD
+Project Related Costs,Reimbursable Expenses,Cost of Goods Sold,USD
+Transportation Services,Transportation Services,Cost of Goods Sold,USD
+Transportation Services,Air Freight,Cost of Goods Sold,USD
+Transportation Services,Airport Local Charge,Cost of Goods Sold,USD
+Transportation Services,Airport Transfer,Cost of Goods Sold,USD
+Transportation Services,Border Crossing,Cost of Goods Sold,USD
+Transportation Services,Boxes,Cost of Goods Sold,USD
+Transportation Services,Cancelation of Services,Cost of Goods Sold,USD
+Transportation Services,Consolidation Services,Cost of Goods Sold,USD
+Transportation Services,Courier Charges,Cost of Goods Sold,USD
+Transportation Services,Custody Service,Cost of Goods Sold,USD
+Transportation Services,Custom Seal,Cost of Goods Sold,USD
+Transportation Services,Custom verification at port,Cost of Goods Sold,USD
+Transportation Services,Customer Risk Profile,Cost of Goods Sold,USD
+Transportation Services,Customs Clearance Service,Cost of Goods Sold,USD
+Transportation Services,Customs Examination,Cost of Goods Sold,USD
+Transportation Services,Delivery,Cost of Goods Sold,USD
+Transportation Services,Desconsolidation,Cost of Goods Sold,USD
+Transportation Services,Detention Time,Cost of Goods Sold,USD
+Transportation Services,Distribution and Delivery,Cost of Goods Sold,USD
+Transportation Services,Documentation,Cost of Goods Sold,USD
+Transportation Services,Documentation Drafting,Cost of Goods Sold,USD
+Transportation Services,Drayage,Cost of Goods Sold,USD
+Transportation Services,Dry Run,Cost of Goods Sold,USD
+Transportation Services,Duties and Taxes,Cost of Goods Sold,USD
+Transportation Services,Export Declaration,Cost of Goods Sold,USD
+Transportation Services,Extraordinary Service,Cost of Goods Sold,USD
+Transportation Services,Fiscal Storage,Cost of Goods Sold,USD
+Transportation Services,Forwarding Fee,Cost of Goods Sold,USD
+Transportation Services,Fuel,Cost of Goods Sold,USD
+Transportation Services,Handling,Cost of Goods Sold,USD
+Transportation Services,Handling of Documents,Cost of Goods Sold,USD
+Transportation Services,High Season Fee,Cost of Goods Sold,USD
+Transportation Services,Inland Import,Cost of Goods Sold,USD
+Transportation Services,Inspection,Cost of Goods Sold,USD
+Transportation Services,Insurance,Cost of Goods Sold,USD
+Transportation Services,Labeling Labor,Cost of Goods Sold,USD
+Transportation Services,Labels,Cost of Goods Sold,USD
+Transportation Services,Loading Labor,Cost of Goods Sold,USD
+Transportation Services,Local,Cost of Goods Sold,USD
+Transportation Services,Mexican Line Haul,Cost of Goods Sold,USD
+Transportation Services,Ocean Freight Export,Cost of Goods Sold,USD
+Transportation Services,On Board Bonus,Cost of Goods Sold,USD
+Transportation Services,On site survey,Cost of Goods Sold,USD
+Transportation Services,Overtime,Cost of Goods Sold,USD
+Transportation Services,Pick up Charge,Cost of Goods Sold,USD
+Transportation Services,Printing material,Cost of Goods Sold,USD
+Transportation Services,Processing Fee,Cost of Goods Sold,USD
+Transportation Services,Profit Share,Cost of Goods Sold,USD
+Transportation Services,Re-Palletizing,Cost of Goods Sold,USD
+Transportation Services,Receiving of Pallets,Cost of Goods Sold,USD
+Transportation Services,Security,Cost of Goods Sold,USD
+Transportation Services,SED,Cost of Goods Sold,USD
+Transportation Services,Shrink Wrap,Cost of Goods Sold,USD
+Transportation Services,Special Equipment,Cost of Goods Sold,USD
+Transportation Services,Storage,Cost of Goods Sold,USD
+Transportation Services,Straps/wrap/security tape,Cost of Goods Sold,USD
+Transportation Services,Tax Compliance,Cost of Goods Sold,USD
+Transportation Services,Travel,Cost of Goods Sold,USD
+Transportation Services,Unloading Service,Cost of Goods Sold,USD
+Transportation Services,US Line Haul,Cost of Goods Sold,USD
+Transportation Services,Waiting Time,Cost of Goods Sold,USD
+Transportation Services,Walkabout Transportation,Cost of Goods Sold,USD
+Transportation Services,Warehouse Handling services,Cost of Goods Sold,USD
+Transportation Services,Wide Load,Cost of Goods Sold,USD
+Transportation Services,Wrapping of Pallet/Skids,Cost of Goods Sold,USD
+USA Procurement of Goods,USA Procurement of Goods,Cost of Goods Sold,USD
+Warehouse Expenses,Warehouse Expenses,Cost of Goods Sold,USD
+Warehouse Expenses,Engraving,Cost of Goods Sold,USD
+Warehouse Expenses,Equipment Rental,Cost of Goods Sold,USD
+Warehouse Expenses,Free Trade Zone Costs,Cost of Goods Sold,USD
+Warehouse Expenses,Imaginig Projects,Cost of Goods Sold,USD
+Warehouse Expenses,Temp Fees,Cost of Goods Sold,USD
+Warehouse Expenses,Transportation Local Deliveries,Cost of Goods Sold,USD
+Warehouse Expenses,Warehouse Rental,Cost of Goods Sold,USD
+Warehouse Expenses,Warehouse Salaries and Taxes,Cost of Goods Sold,USD
+Warehouse Expenses,Warehouse Salaries and Taxes:Payroll Tax,Cost of Goods Sold,USD
+Advertising Expense,Advertising Expense,Expense,USD
+Bank Service Charges,Bank Service Charges,Expense,USD
+Business License & Fees,Business License & Fees,Expense,USD
+Car/Truck Expense,Car/Truck Expense,Expense,USD
+Car/Truck Expense,Auto Repairs & Maintenance,Expense,USD
+Car/Truck Expense,Gas,Expense,USD
+Car/Truck Expense,Registration & License,Expense,USD
+Cleaning/Janitorial,Cleaning/Janitorial,Expense,USD
+Contributions,Contributions,Expense,USD
+Depreciation Expense,Depreciation Expense,Expense,USD
+Dues and Subscriptions,Dues and Subscriptions,Expense,USD
+Insurance,Insurance,Expense,USD
+Insurance,Auto Insurance,Expense,USD
+Insurance,Disability Insurance,Expense,USD
+Insurance,General Liability Insurance,Expense,USD
+Insurance,Life Insurance,Expense,USD
+Insurance,Medical Insurance,Expense,USD
+Insurance,Medical Insurance:Medical Expenses,Expense,USD
+Insurance,Motor Truck Cargo Policy,Expense,USD
+Insurance,Ocean Cargo Insurance,Expense,USD
+Insurance,Professional Liability Ins,Expense,USD
+Insurance,Umbrella Policy,Expense,USD
+Insurance,Worker's Compensation,Expense,USD
+Interest,Interest,Expense,USD
+International Tax Expense,International Tax Expense,Expense,USD
+Marketing,Marketing,Expense,USD
+Marketing,Clients Entertainment,Expense,USD
+Marketing,Marketing - Branding,Expense,USD
+Marketing,Meals with clients,Expense,USD
+Materials and supplies,Materials and supplies,Expense,USD
+Miscellaneous,Miscellaneous,Expense,USD
+Office Equipment,Office Equipment,Expense,USD
+Office Expenses,Office Expenses,Expense,USD
+Office Supplies,Office Supplies,Expense,USD
+Office Taxes,Office Taxes,Expense,USD
+Office Taxes,Business State Taxes,Expense,USD
+Office Taxes,Franchise (Delaware),Expense,USD
+Office Taxes,Franchise (Texas),Expense,USD
+Payroll Service Fees,Payroll Service Fees,Expense,USD
+Payroll Taxes,Payroll Taxes,Expense,USD
+Payroll Wages and Salaries,Payroll Wages and Salaries,Expense,USD
+Payroll Wages and Salaries,Employee Rellocation,Expense,USD
+Payroll Wages and Salaries,Payroll & Salaries Cost Recup,Expense,USD
+Petty Cash,Petty Cash,Expense,USD
+Postage and Delivery,Postage and Delivery,Expense,USD
+Printing and Reproduction,Printing and Reproduction,Expense,USD
+Professional Development,Professional Development,Expense,USD
+Professional Development,Employee Business Meetings,Expense,USD
+Professional Development,Employee recognition,Expense,USD
+Professional Development,Employee Training,Expense,USD
+Professional Development,NMSDC,Expense,USD
+Professional Fees,Professional Fees,Expense,USD
+Professional Fees,Accounting Fees,Expense,USD
+Professional Fees,Admin Professional Fees,Expense,USD
+Professional Fees,Legal Fees,Expense,USD
+Professional Fees,Professional Fees Detective,Expense,USD
+Professional Fees,Professional Fees LP,Expense,USD
+Professional Fees,Professional Fees Marketing,Expense,USD
+Professional Fees,Professional Sales Fees LP,Expense,USD
+Professional Fees,Professional Services Freight F,Expense,USD
+Professional Fees,Professional Svcs Sales Team,Expense,USD
+Recycling Business,Recycling Business,Expense,USD
+Recycling Business,Makor Software License,Expense,USD
+Recycling Business,Setup Expenses GES Mex Office,Expense,USD
+Reimbursable Expenses,Reimbursable Expenses,Expense,USD
+Reimbursable Expenses,Mileage,Expense,USD
+Rent,Rent,Expense,USD
+Rent,Janitorial Services,Expense,USD
+Rent,Rent,Expense,USD
+Rent,Utilities Office,Expense,USD
+Repairs,Repairs,Expense,USD
+Repairs,Computer Repairs,Expense,USD
+Repairs,Equipment Repairs,Expense,USD
+Repairs,Office Repairs,Expense,USD
+Research and Development,Research and Development,Expense,USD
+Shipping Liability,Shipping Liability,Expense,USD
+Small FF& E,Small FF& E,Expense,USD
+Telephone and Fax,Telephone and Fax,Expense,USD
+Transportation Expenses,Transportation Expenses,Expense,USD
+Transportation Expenses,Drayage Costs,Expense,USD
+Transportation Expenses,Sales Commission,Expense,USD
+Transportation Expenses,Transportation Supplies,Expense,USD
+Travel & Entertainment,Travel & Entertainment,Expense,USD
+Travel & Entertainment,Air Fares,Expense,USD
+Travel & Entertainment,Drivers/Taxis/Tips,Expense,USD
+Travel & Entertainment,Entertainment,Expense,USD
+Travel & Entertainment,Fuel,Expense,USD
+Travel & Entertainment,Lodge,Expense,USD
+Travel & Entertainment,Meals,Expense,USD
+Travel & Entertainment,Miles,Expense,USD
+Travel & Entertainment,Parking lot,Expense,USD
+Travel & Entertainment,Rental Car,Expense,USD
+Travel & Entertainment,Toll Roads and Bridge Fees,Expense,USD
+Travel & Entertainment,Travel,Expense,USD
+Travel & Entertainment,Travel Accrual Cancelation,Expense,USD
+Uncategorized Expenses,Uncategorized Expenses,Expense,USD
+Vendor Payment Advancement,Vendor Payment Advancement,Expense,USD
+Gain or Loss on Partner Inter,Gain or Loss on Partner Inter,Other Income,USD
+Interest Income,Interest Income,Other Income,USD
+Other Income,Other Income,Other Income,USD
+Accrued Payroll,Accrued Payroll,Other Expense,USD
+Amortization Expense,Amortization Expense,Other Expense,USD
+Bad Debt Expense,Bad Debt Expense,Other Expense,USD
+Future Insurance Claims,Future Insurance Claims,Other Expense,USD
+GES Project Cost & Expenses,GES Project Cost & Expenses,Other Expense,USD
+Interest Expense,Interest Expense,Other Expense,USD
+Other Expense,Other Expense,Other Expense,USD
+Other Expense,Non-Deductable Expense,Other Expense,USD
+Write off Account,Write off Account,Other Expense,USD
+Estimates,Estimates,Non-Posting,USD
+Purchase Orders,Purchase Orders,Non-Posting,USD
+Sales Orders,Sales Orders,Non-Posting,USD

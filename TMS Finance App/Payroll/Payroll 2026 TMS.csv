@@ -1,0 +1,637 @@
+﻿Trade Management Solution LLP,Unnamed: 1,Unnamed: 2,Unnamed: 3,Unnamed: 4,Unnamed: 5,Unnamed: 6,Unnamed: 7,Unnamed: 8,Unnamed: 9,Unnamed: 10,Unnamed: 11,Unnamed: 12
+1,,,,,,,,,,,,
+,,,,,,,,,,,,
+1,,,,,,,,,,,,
+1,Name,Hours,Gross pay,Pretax deductions,Other pay,Employee taxes,Aftertax deduction,Net pay,Employer taxes,Company contributions,Total payroll cost,Pay method
+1,"Aldama, Edith J",40.17,,,,,,,,,,Direct deposit
+1,"Aliendres, Yulis",40,,,,,,,,,,Direct deposit
+1,"Cruz, Trinidad",49.13,,,,,,,,,,Direct deposit
+1,"Dubergel, Yordis",39.9,,,,,,,,,,Direct deposit
+1,"Escobar, Sidia R",40.2,,,,,,,,,,Direct deposit
+1,"Fernandez, Eilyn",40,,,,,,,,,,Direct deposit
+1,"Fonseca, David",41.32,,,,,,,,,,Direct deposit
+1,"Garcia, Jose",44.7,,,,,,,,,,Direct deposit
+1,"Guajardo Flores, Cristina",20,,,,,,,,,,Direct deposit
+1,"Hernandez, Daniela",40,,,,,,,,,,Direct deposit
+1,"Howard, Cierra",40,,,,,,,,,,Direct deposit
+1,"Lamprea, Sandra",40,,,,,,,,,,Direct deposit
+1,"Lopez, Yuri D",40,,,,,,,,,,Direct deposit
+1,"Lopez Prieto, Yohara",40.08,,,,,,,,,,Direct deposit
+1,"Madrid, Oswaldo",37.32,,,,,,,,,,Direct deposit
+1,"Marin, Gloria",40,,,,,,,,,,Direct deposit
+1,"McKenzie, Arther",45.83,,,,,,,,,,Direct deposit
+1,"Mendez, Eloisa",40,,,,,,,,,,Direct deposit
+1,"Ozal, Ines",40.12,,,,,,,,,,Direct deposit
+1,"Pena Duarte, Patricia M",40,,,,,,,,,,Direct deposit
+1,"Pichardo, Mirna",40.02,,,,,,,,,,Direct deposit
+1,"Ramirez, Lusari L",29.63,,,,,,,,,,Direct deposit
+1,"Trochez, Francisco J J",38,,,,,,,,,,Direct deposit
+1,"Trochez, Jose F",40.78,,,,,,,,,,Direct deposit
+1,"Valencia, Kenia",30.77,,,,,,,,,,Direct deposit
+1,"Wilson, Quenesha",40,,,,,,,,,,Direct deposit
+1,"Aldama, Edith J",40,,,,,,,,,,Direct deposit
+1,"Aliendres, Yulis",42.45,,,,,,,,,,Direct deposit
+1,"Cruz, Trinidad",46.97,,,,,,,,,,Direct deposit
+1,"Dubergel, Yordis",40,,,,,,,,,,Direct deposit
+1,"Escobar, Sidia R",34.9,,,,,,,,,,Direct deposit
+1,"Fernandez, Eilyn",40,,,,,,,,,,Direct deposit
+1,"Fonseca, David",40.23,,,,,,,,,,Direct deposit
+1,"Garcia, Jose",46.28,,,,,,,,,,Direct deposit
+1,"Guajardo Flores, Cristina",20,,,,,,,,,,Direct deposit
+1,"Hernandez, Daniela",40,,,,,,,,,,Direct deposit
+1,"Howard, Cierra",40,,,,,,,,,,Direct deposit
+1,"Lamprea, Sandra",40,,,,,,,,,,Direct deposit
+1,"Lopez, Yuri D",40,,,,,,,,,,Direct deposit
+1,"Lopez Prieto, Yohara",41.18,,,,,,,,,,Direct deposit
+1,"Madrid, Oswaldo",36.18,,,,,,,,,,Direct deposit
+1,"Marin, Gloria",40,,,,,,,,,,Direct deposit
+1,"McKenzie, Arther",49.92,,,,,,,,,,Direct deposit
+1,"Mendez, Eloisa",41,,,,,,,,,,Direct deposit
+1,"Ozal, Ines",41,,,,,,,,,,Direct deposit
+1,"Pena Duarte, Patricia M",40,,,,,,,,,,Direct deposit
+1,"Pichardo, Mirna",40.1,,,,,,,,,,Direct deposit
+1,"Ramirez, Lusari L",34.5,,,,,,,,,,Direct deposit
+1,"Trochez, Francisco J J",30.3,,,,,,,,,,Direct deposit
+1,"Trochez, Jose F",43.18,,,,,,,,,,Direct deposit
+1,"Valencia, Kenia",45.37,,,,,,,,,,Direct deposit
+1,"Wilson, Quenesha",40,,,,,,,,,,Direct deposit
+1,"Acuna, Pedro X",86.67,,,,,,,,,,Direct deposit
+1,"Duarte, Jose",86.67,,,,,,,,,,Direct deposit
+1,"Lanman, Monica M",86.67,,,,,,,,,,Direct deposit
+1,"Llorente Alvarado, Alejandro G",86.67,,,,,,,,,,Direct deposit
+1,"McClain, Mirthala A",86.67,,,,,,,,,,Direct deposit
+1,"Mead, David",86.67,,,,,,,,,,Direct deposit
+1,"Pacheco, Carlos",86.67,,,,,,,,,,Direct deposit
+1,"Quintanar, Ricardo",86.67,,,,,,,,,,Direct deposit
+1,"Valadez, Elizabeth V",86.67,,,,,,,,,,Direct deposit
+1,"Wallace, Chelsea",86.67,,,,,,,,,,Direct deposit
+1,"Aldama, Edith J",39.13,,,,,,,,,,Direct deposit
+1,"Aliendres, Yulis",40.27,,,,,,,,,,Direct deposit
+1,"Cruz, Trinidad",52.5,,,,,,,,,,Direct deposit
+1,"Dubergel, Yordis",42.27,,,,,,,,,,Direct deposit
+1,"Escobar, Sidia R",39.68,,,,,,,,,,Direct deposit
+1,"Fernandez, Eilyn",40,,,,,,,,,,Direct deposit
+1,"Fonseca, David",40.78,,,,,,,,,,Direct deposit
+1,"Garcia, Jose",53.1,,,,,,,,,,Direct deposit
+1,"Guajardo Flores, Cristina",23.5,,,,,,,,,,Direct deposit
+1,"Hernandez, Daniela",40,,,,,,,,,,Direct deposit
+1,"Howard, Cierra",40,,,,,,,,,,Direct deposit
+1,"Lamprea, Sandra",40,,,,,,,,,,Direct deposit
+1,"Lopez, Yuri D",40,,,,,,,,,,Direct deposit
+1,"Lopez Prieto, Yohara",40.47,,,,,,,,,,Direct deposit
+1,"Madrid, Oswaldo",41.42,,,,,,,,,,Direct deposit
+1,"Marin, Gloria",40,,,,,,,,,,Direct deposit
+1,"McKenzie, Arther",52,,,,,,,,,,Direct deposit
+1,"Mendez, Eloisa",40,,,,,,,,,,Direct deposit
+1,"Ozal, Ines",40,,,,,,,,,,Direct deposit
+1,"Pena Duarte, Patricia M",40,,,,,,,,,,Direct deposit
+1,"Pichardo, Mirna",40.2,,,,,,,,,,Direct deposit
+1,"Ramirez, Lusari L",30.47,,,,,,,,,,Direct deposit
+1,"Trochez, Francisco J J",27.85,,,,,,,,,,Direct deposit
+1,"Trochez, Jose F",43.25,,,,,,,,,,Direct deposit
+1,"Valencia, Kenia",51.95,,,,,,,,,,Direct deposit
+1,"Wilson, Quenesha",40,,,,,,,,,,Direct deposit
+1,"Canava, Samantha",7,,,,,,,,,,Direct deposit
+1,"Aldama, Edith J",40.18,,,,,,,,,,Direct deposit
+1,"Aliendres, Yulis",39.68,,,,,,,,,,Direct deposit
+1,"Cruz, Trinidad",46.47,,,,,,,,,,Direct deposit
+1,"Dubergel, Yordis",46.08,,,,,,,,,,Direct deposit
+1,"Escobar, Sidia R",40.1,,,,,,,,,,Direct deposit
+1,"Escobar, Sidia R",40,,,,,,,,,,Direct deposit
+1,"Fernandez, Eilyn",40,,,,,,,,,,Direct deposit
+1,"Fonseca, David",40.23,,,,,,,,,,Direct deposit
+1,"Garcia, Jose",40.32,,,,,,,,,,Direct deposit
+1,"Guajardo Flores, Cristina",20.5,,,,,,,,,,Direct deposit
+1,"Hernandez, Daniela",40,,,,,,,,,,Direct deposit
+1,"Howard, Cierra",40,,,,,,,,,,Direct deposit
+1,"Lamprea, Sandra",40,,,,,,,,,,Direct deposit
+1,"Lopez, Yuri D",40,,,,,,,,,,Direct deposit
+1,"Lopez Prieto, Yohara",40.72,,,,,,,,,,Direct deposit
+1,"Madrid, Oswaldo",47,,,,,,,,,,Direct deposit
+1,"Marin, Gloria",40,,,,,,,,,,Direct deposit
+1,"McKenzie, Arther",60.87,,,,,,,,,,Direct deposit
+1,"Mendez, Eloisa",40.03,,,,,,,,,,Direct deposit
+1,"Ozal, Ines",40,,,,,,,,,,Direct deposit
+1,"Pena Duarte, Patricia M",40,,,,,,,,,,Direct deposit
+1,"Pichardo, Mirna",40.38,,,,,,,,,,Direct deposit
+1,"Ramirez, Lusari L",27.65,,,,,,,,,,Direct deposit
+1,"Trochez, Francisco J J",47.97,,,,,,,,,,Direct deposit
+1,"Trochez, Jose F",41.92,,,,,,,,,,Direct deposit
+1,"Valencia, Kenia",46.07,,,,,,,,,,Direct deposit
+1,"Wilson, Quenesha",40,,,,,,,,,,Direct deposit
+1,"Acuna, Pedro X",86.67,,,,,,,,,,Direct deposit
+1,"Duarte, Jose",86.67,,,,,,,,,,Direct deposit
+1,"Lanman, Monica M",86.67,,,,,,,,,,Direct deposit
+1,"Llorente Alvarado, Alejandro G",86.67,,,,,,,,,,Direct deposit
+1,"McClain, Mirthala A",86.67,,,,,,,,,,Direct deposit
+1,"Mead, David",86.67,,,,,,,,,,Direct deposit
+1,"Pacheco, Carlos",86.67,,,,,,,,,,Direct deposit
+1,"Quintanar, Ricardo",86.67,,,,,,,,,,Direct deposit
+1,"Valadez, Elizabeth V",86.67,,,,,,,,,,Direct deposit
+1,"Wallace, Chelsea",86.67,,,,,,,,,,Direct deposit
+1,"Aldama, Edith J",40.63,,,,,,,,,,Direct deposit
+1,"Aliendres, Yulis",40.2,,,,,,,,,,Direct deposit
+1,"Canava, Samantha",32.3,,,,,,,,,,Direct deposit
+1,"Cruz, Trinidad",48.05,,,,,,,,,,Direct deposit
+1,"Dubergel, Yordis",40.92,,,,,,,,,,Direct deposit
+1,"Fernandez, Eilyn",40,,,,,,,,,,Direct deposit
+1,"Fonseca, David",40.83,,,,,,,,,,Direct deposit
+1,"Garcia, Jose",38.03,,,,,,,,,,Direct deposit
+1,"Guajardo Flores, Cristina",20,,,,,,,,,,Direct deposit
+1,"Hernandez, Daniela",40,,,,,,,,,,Direct deposit
+1,"Howard, Cierra",40,,,,,,,,,,Direct deposit
+1,"Lamprea, Sandra",40,,,,,,,,,,Direct deposit
+1,"Lopez, Yuri D",40,,,,,,,,,,Direct deposit
+1,"Lopez Prieto, Yohara",41.2,,,,,,,,,,Direct deposit
+1,"Madrid, Oswaldo",31.98,,,,,,,,,,Direct deposit
+1,"Marin, Gloria",40,,,,,,,,,,Direct deposit
+1,"McKenzie, Arther",52.48,,,,,,,,,,Direct deposit
+1,"Mendez, Eloisa",38.23,,,,,,,,,,Direct deposit
+1,"Ozal, Ines",40,,,,,,,,,,Direct deposit
+1,"Pena Duarte, Patricia M",40,,,,,,,,,,Direct deposit
+1,"Pichardo, Mirna",40.63,,,,,,,,,,Direct deposit
+1,"Ramirez, Lusari L",31.28,,,,,,,,,,Direct deposit
+1,"Trochez, Francisco J J",41.33,,,,,,,,,,Direct deposit
+1,"Trochez, Jose F",41.27,,,,,,,,,,Direct deposit
+1,"Valencia, Kenia",38.78,,,,,,,,,,Direct deposit
+1,"Wilson, Quenesha",40,,,,,,,,,,Direct deposit
+1,"Aldama, Edith J",37.92,,,,,,,,,,Direct deposit
+1,"Aliendres, Yulis",40.52,,,,,,,,,,Direct deposit
+1,"Canava, Samantha",44.25,,,,,,,,,,Direct deposit
+1,"Cruz, Trinidad",45.55,,,,,,,,,,Direct deposit
+1,"Dubergel, Yordis",40,,,,,,,,,,Direct deposit
+1,"Escobar, Sidia R",32.87,,,,,,,,,,Direct deposit
+1,"Fernandez, Eilyn",40,,,,,,,,,,Direct deposit
+1,"Fonseca, David",40.23,,,,,,,,,,Direct deposit
+1,"Garcia, Jose",30.65,,,,,,,,,,Direct deposit
+1,"Guajardo Flores, Cristina",20.5,,,,,,,,,,Direct deposit
+1,"Hernandez, Daniela",40,,,,,,,,,,Direct deposit
+1,"Howard, Cierra",40,,,,,,,,,,Direct deposit
+1,"Lamprea, Sandra",40,,,,,,,,,,Direct deposit
+1,"Lopez, Yuri D",40,,,,,,,,,,Direct deposit
+1,"Lopez Prieto, Yohara",41.42,,,,,,,,,,Direct deposit
+1,"Madrid, Oswaldo",35.93,,,,,,,,,,Direct deposit
+1,"Marin, Gloria",40,,,,,,,,,,Direct deposit
+1,"McKenzie, Arther",59.6,,,,,,,,,,Direct deposit
+1,"Mendez, Eloisa",40,,,,,,,,,,Direct deposit
+1,"Ozal, Ines",40,,,,,,,,,,Direct deposit
+1,"Pena Duarte, Patricia M",40,,,,,,,,,,Direct deposit
+1,"Pichardo, Mirna",40.7,,,,,,,,,,Direct deposit
+1,"Ramirez, Lusari L",33.1,,,,,,,,,,Direct deposit
+1,"Trochez, Francisco J J",46.42,,,,,,,,,,Direct deposit
+1,"Trochez, Jose F",40.08,,,,,,,,,,Direct deposit
+1,"Valencia, Kenia",43.6,,,,,,,,,,Direct deposit
+1,"Wilson, Quenesha",40,,,,,,,,,,Direct deposit
+1,"Acuna, Pedro X",0,,,,,,,,,,Direct deposit
+1,"Acuna, Pedro X",86.67,,,,,,,,,,Direct deposit
+1,"Duarte, Jose",0,,,,,,,,,,Direct deposit
+1,"Duarte, Jose",86.67,,,,,,,,,,Direct deposit
+1,"Lanman, Monica M",0,,,,,,,,,,Direct deposit
+1,"Lanman, Monica M",86.67,,,,,,,,,,Direct deposit
+1,"Llorente Alvarado, Alejandro G",86.67,,,,,,,,,,Direct deposit
+1,"Llorente Alvarado, Alejandro G",86.67,,,,,,,,,,Direct deposit
+1,"McClain, Mirthala A",0,,,,,,,,,,Direct deposit
+1,"McClain, Mirthala A",86.67,,,,,,,,,,Direct deposit
+1,"Mead, David",0,,,,,,,,,,Direct deposit
+1,"Mead, David",86.67,,,,,,,,,,Direct deposit
+1,"Pacheco, Carlos",0,,,,,,,,,,Direct deposit
+1,"Pacheco, Carlos",86.67,,,,,,,,,,Direct deposit
+1,"Quintanar, Ricardo",86.67,,,,,,,,,,Direct deposit
+1,"Valadez, Elizabeth V",0,,,,,,,,,,Direct deposit
+1,"Valadez, Elizabeth V",86.67,,,,,,,,,,Direct deposit
+1,"Wallace, Chelsea",86.67,,,,,,,,,,Direct deposit
+1,"Aldama, Edith J",40.35,,,,,,,,,,Direct deposit
+1,"Aliendres, Yulis",40.28,,,,,,,,,,Direct deposit
+1,"Canava, Samantha",36.38,,,,,,,,,,Direct deposit
+1,"Cruz, Trinidad",55.48,,,,,,,,,,Direct deposit
+1,"Dubergel, Yordis",40,,,,,,,,,,Direct deposit
+1,"Escobar, Sidia R",40,,,,,,,,,,Direct deposit
+1,"Fernandez, Eilyn",40,,,,,,,,,,Direct deposit
+1,"Fonseca, David",40.15,,,,,,,,,,Direct deposit
+1,"Garcia, Jose",40.62,,,,,,,,,,Direct deposit
+1,"Guajardo Flores, Cristina",21,,,,,,,,,,Direct deposit
+1,"Hernandez, Daniela",40,,,,,,,,,,Direct deposit
+1,"Howard, Cierra",40,,,,,,,,,,Direct deposit
+1,"Lamprea, Sandra",40,,,,,,,,,,Direct deposit
+1,"Lopez, Yuri D",40,,,,,,,,,,Direct deposit
+1,"Lopez Prieto, Yohara",40.37,,,,,,,,,,Direct deposit
+1,"Madrid, Oswaldo",42.15,,,,,,,,,,Direct deposit
+1,"Marin, Gloria",40,,,,,,,,,,Direct deposit
+1,"McKenzie, Arther",54.8,,,,,,,,,,Direct deposit
+1,"Mendez, Eloisa",40,,,,,,,,,,Direct deposit
+1,"Ozal, Ines",40,,,,,,,,,,Direct deposit
+1,"Pena Duarte, Patricia M",40,,,,,,,,,,Direct deposit
+1,"Pichardo, Mirna",40.15,,,,,,,,,,Direct deposit
+1,"Ramirez, Lusari L",30.45,,,,,,,,,,Direct deposit
+1,"Trochez, Francisco J J",25.25,,,,,,,,,,Direct deposit
+1,"Trochez, Jose F",40,,,,,,,,,,Direct deposit
+1,"Valencia, Kenia",43.62,,,,,,,,,,Direct deposit
+1,"Wilson, Quenesha",40,,,,,,,,,,Direct deposit
+1,"Aldama, Edith J",40.2,,,,,,,,,,Direct deposit
+1,"Aliendres, Yulis",21.72,,,,,,,,,,Direct deposit
+1,"Canava, Samantha",34.32,,,,,,,,,,Direct deposit
+1,"Cruz, Trinidad",44.88,,,,,,,,,,Direct deposit
+1,"Dubergel, Yordis",40.15,,,,,,,,,,Direct deposit
+1,"Escobar, Sidia R",40.22,,,,,,,,,,Direct deposit
+1,"Fernandez, Eilyn",40,,,,,,,,,,Direct deposit
+1,"Fonseca, David",40,,,,,,,,,,Direct deposit
+1,"Garcia, Jose",42.95,,,,,,,,,,Direct deposit
+1,"Guajardo Flores, Cristina",22,,,,,,,,,,Direct deposit
+1,"Hernandez, Daniela",40,,,,,,,,,,Direct deposit
+1,"Howard, Cierra",40,,,,,,,,,,Direct deposit
+1,"Lamprea, Sandra",40,,,,,,,,,,Direct deposit
+1,"Lopez, Yuri D",40,,,,,,,,,,Direct deposit
+1,"Lopez Prieto, Yohara",40.42,,,,,,,,,,Direct deposit
+1,"Madrid, Oswaldo",37.12,,,,,,,,,,Direct deposit
+1,"Marin, Gloria",40,,,,,,,,,,Direct deposit
+1,"McKenzie, Arther",58.37,,,,,,,,,,Direct deposit
+1,"Mendez, Eloisa",40,,,,,,,,,,Direct deposit
+1,"Ozal, Ines",40,,,,,,,,,,Direct deposit
+1,"Pena Duarte, Patricia M",40,,,,,,,,,,Direct deposit
+1,"Pichardo, Mirna",40.22,,,,,,,,,,Direct deposit
+1,"Ramirez, Lusari L",30.67,,,,,,,,,,Direct deposit
+1,"Trochez, Francisco J J",41.88,,,,,,,,,,Direct deposit
+1,"Trochez, Jose F",40.88,,,,,,,,,,Direct deposit
+1,"Valencia, Kenia",42.88,,,,,,,,,,Direct deposit
+1,"Wilson, Quenesha",40,,,,,,,,,,Direct deposit
+1,"Acuna, Pedro X",86.67,,,,,,,,,,Direct deposit
+1,"Duarte, Jose",86.67,,,,,,,,,,Direct deposit
+1,"Lanman, Monica M",86.67,,,,,,,,,,Direct deposit
+1,"Llorente Alvarado, Alejandro G",86.67,,,,,,,,,,Direct deposit
+1,"McClain, Mirthala A",86.67,,,,,,,,,,Direct deposit
+1,"Mead, David",86.67,,,,,,,,,,Direct deposit
+1,"Pacheco, Carlos",86.67,,,,,,,,,,Direct deposit
+1,"Quintanar, Ricardo",86.67,,,,,,,,,,Direct deposit
+1,"Valadez, Elizabeth V",86.67,,,,,,,,,,Direct deposit
+1,"Wallace, Chelsea",86.67,,,,,,,,,,Direct deposit
+1,"Aldama, Edith J",40.07,,,,,,,,,,Direct deposit
+1,"Aliendres, Yulis",40.15,,,,,,,,,,Direct deposit
+1,"Canava, Samantha",37.88,,,,,,,,,,Direct deposit
+1,"Cruz, Trinidad",35.98,,,,,,,,,,Direct deposit
+1,"Dubergel, Yordis",40,,,,,,,,,,Direct deposit
+1,"Fernandez, Eilyn",40,,,,,,,,,,Direct deposit
+1,"Fonseca, David",40.32,,,,,,,,,,Direct deposit
+1,"Garcia, Jose",47.8,,,,,,,,,,Direct deposit
+1,"Guajardo Flores, Cristina",21.5,,,,,,,,,,Direct deposit
+1,"Hernandez, Daniela",40,,,,,,,,,,Direct deposit
+1,"*Hipolito, Raul",5.95,,,,,,,,,,Direct deposit
+1,"Howard, Cierra",40,,,,,,,,,,Direct deposit
+1,"Lamprea, Sandra",40,,,,,,,,,,Direct deposit
+1,"Lopez, Yuri D",40,,,,,,,,,,Direct deposit
+1,"Lopez Prieto, Yohara",41.83,,,,,,,,,,Direct deposit
+1,"Madrid, Oswaldo",38.2,,,,,,,,,,Direct deposit
+1,"Marin, Gloria",40,,,,,,,,,,Direct deposit
+1,"McClain, Mirthala A",0,,,,,,,,,,Direct deposit
+1,"McKenzie, Arther",55.02,,,,,,,,,,Direct deposit
+1,"Mendez, Eloisa",40,,,,,,,,,,Direct deposit
+1,"Ozal, Ines",40,,,,,,,,,,Direct deposit
+1,"Pena Duarte, Patricia M",40,,,,,,,,,,Direct deposit
+1,"Pichardo, Mirna",40.17,,,,,,,,,,Direct deposit
+1,"Ramirez, Lusari L",31.85,,,,,,,,,,Direct deposit
+1,"Rodriguez, Raidel",30,,,,,,,,,,Direct deposit
+1,"Trochez, Francisco J J",38.47,,,,,,,,,,Direct deposit
+1,"Trochez, Jose F",41.35,,,,,,,,,,Direct deposit
+1,"Valencia, Kenia",47.88,,,,,,,,,,Direct deposit
+1,"Wilson, Quenesha",40,,,,,,,,,,Direct deposit
+1,"Aldama, Edith J",40,,,,,,,,,,Direct deposit
+1,"Aliendres, Yulis",40.1,,,,,,,,,,Direct deposit
+1,"Canava, Samantha",0,,,,,,,,,,
+1,"Canava, Samantha",35.55,,,,,,,,,,Direct deposit
+1,"Cruz, Trinidad",0,,,,,,,,,,
+1,"Cruz, Trinidad",36.23,,,,,,,,,,Direct deposit
+1,"Dubergel, Yordis",40.47,,,,,,,,,,Direct deposit
+1,"Escobar, Sidia R",40.35,,,,,,,,,,Direct deposit
+1,"Fernandez, Eilyn",0,,,,,,,,,,
+1,"Fernandez, Eilyn",40,,,,,,,,,,Direct deposit
+1,"Fonseca, David",0,,,,,,,,,,
+1,"Fonseca, David",40.03,,,,,,,,,,Direct deposit
+1,"Garcia, Jose",0,,,,,,,,,,
+1,"Garcia, Jose",51.75,,,,,,,,,,Direct deposit
+1,"Guajardo Flores, Cristina",0,,,,,,,,,,
+1,"Guajardo Flores, Cristina",23,,,,,,,,,,Direct deposit
+1,"Hernandez, Daniela",40,,,,,,,,,,Direct deposit
+1,"*Hipolito, Raul",0,,,,,,,,,,
+1,"*Hipolito, Raul",18.15,,,,,,,,,,Direct deposit
+1,"Howard, Cierra",40,,,,,,,,,,Direct deposit
+1,"Lamprea, Sandra",40,,,,,,,,,,Direct deposit
+1,"Lopez, Yuri D",40,,,,,,,,,,Direct deposit
+1,"Lopez Prieto, Yohara",40.7,,,,,,,,,,Direct deposit
+1,"Madrid, Oswaldo",37.67,,,,,,,,,,Direct deposit
+1,"Marin, Gloria",40,,,,,,,,,,Direct deposit
+1,"McKenzie, Arther",0,,,,,,,,,,
+1,"McKenzie, Arther",60.48,,,,,,,,,,Direct deposit
+1,"Mendez, Eloisa",40,,,,,,,,,,Direct deposit
+1,"Ozal, Ines",40,,,,,,,,,,Direct deposit
+1,"Pena Duarte, Patricia M",40,,,,,,,,,,Direct deposit
+1,"Pichardo, Mirna",40.33,,,,,,,,,,Direct deposit
+1,"Ramirez, Lusari L",36.45,,,,,,,,,,Direct deposit
+1,"Rodriguez, Raidel",0,,,,,,,,,,
+1,"Rodriguez, Raidel",36.83,,,,,,,,,,Direct deposit
+1,"Trochez, Francisco J J",37.4,,,,,,,,,,Direct deposit
+1,"Trochez, Jose F",46.12,,,,,,,,,,Direct deposit
+1,"Valencia, Kenia",0,,,,,,,,,,
+1,"Valencia, Kenia",33.63,,,,,,,,,,Direct deposit
+1,"Wilson, Quenesha",0,,,,,,,,,,
+1,"Wilson, Quenesha",40,,,,,,,,,,Direct deposit
+1,"Acuna, Pedro X",0,,,,,,,,,,
+1,"Acuna, Pedro X",86.67,,,,,,,,,,Direct deposit
+1,"Duarte, Jose",86.67,,,,,,,,,,Direct deposit
+1,"Lanman, Monica M",0,,,,,,,,,,
+1,"Lanman, Monica M",86.67,,,,,,,,,,Direct deposit
+1,"Llorente Alvarado, Alejandro G",0,,,,,,,,,,
+1,"Llorente Alvarado, Alejandro G",86.67,,,,,,,,,,Direct deposit
+1,"McClain, Mirthala A",0,,,,,,,,,,
+1,"McClain, Mirthala A",86.67,,,,,,,,,,Direct deposit
+1,"Mead, David",0,,,,,,,,,,
+1,"Mead, David",86.67,,,,,,,,,,Direct deposit
+1,"Pacheco, Carlos",0,,,,,,,,,,
+1,"Pacheco, Carlos",86.67,,,,,,,,,,Direct deposit
+1,"Quintanar, Ricardo",0,,,,,,,,,,
+1,"Quintanar, Ricardo",86.67,,,,,,,,,,Direct deposit
+1,"Valadez, Elizabeth V",0,,,,,,,,,,
+1,"Valadez, Elizabeth V",86.67,,,,,,,,,,Direct deposit
+1,"Wallace, Chelsea",0,,,,,,,,,,
+1,"Wallace, Chelsea",86.67,,,,,,,,,,Direct deposit
+1,"Aldama, Edith J",40.13,,,,,,,,,,Direct deposit
+1,"Aliendres, Yulis",40.15,,,,,,,,,,Direct deposit
+1,"Canava, Samantha",27.12,,,,,,,,,,Direct deposit
+1,"Cruz, Trinidad",39.25,,,,,,,,,,Direct deposit
+1,"Dubergel, Yordis",47.47,,,,,,,,,,Direct deposit
+1,"Fernandez, Eilyn",40,,,,,,,,,,Direct deposit
+1,"Fonseca, David",40.97,,,,,,,,,,Direct deposit
+1,"Garcia, Jose",39,,,,,,,,,,Direct deposit
+1,"Guajardo Flores, Cristina",22,,,,,,,,,,Direct deposit
+1,"Hernandez, Daniela",40,,,,,,,,,,Direct deposit
+1,"*Hipolito, Raul",16.02,,,,,,,,,,Direct deposit
+1,"Howard, Cierra",40,,,,,,,,,,Direct deposit
+1,"Lamprea, Sandra",40,,,,,,,,,,Direct deposit
+1,"Lopez, Yuri D",40,,,,,,,,,,Direct deposit
+1,"Lopez Prieto, Yohara",42.17,,,,,,,,,,Direct deposit
+1,"Madrid, Oswaldo",45.77,,,,,,,,,,Direct deposit
+1,"Marin, Gloria",40,,,,,,,,,,Direct deposit
+1,"McKenzie, Arther",51.72,,,,,,,,,,Direct deposit
+1,"Mendez, Eloisa",41,,,,,,,,,,Direct deposit
+1,"Ozal, Ines",40,,,,,,,,,,Direct deposit
+1,"Pena Duarte, Patricia M",40,,,,,,,,,,Direct deposit
+1,"Pichardo, Mirna",40.12,,,,,,,,,,Direct deposit
+1,"Ramirez, Lusari L",30.67,,,,,,,,,,Direct deposit
+1,"Rodriguez, Raidel",27.18,,,,,,,,,,Direct deposit
+1,"Trochez, Francisco J J",50.38,,,,,,,,,,Direct deposit
+1,"Trochez, Jose F",35.18,,,,,,,,,,Direct deposit
+1,"Valencia, Kenia",25.35,,,,,,,,,,Direct deposit
+1,"Wilson, Quenesha",40,,,,,,,,,,Direct deposit
+1,"Aldama, Edith J",40.05,,,,,,,,,,Direct deposit
+1,"Aliendres, Yulis",39.6,,,,,,,,,,Direct deposit
+1,"Canava, Samantha",33.43,,,,,,,,,,Direct deposit
+1,"Cruz, Trinidad",55.12,,,,,,,,,,Direct deposit
+1,"Dubergel, Yordis",40,,,,,,,,,,Direct deposit
+1,"Escobar, Sidia R",39.98,,,,,,,,,,Direct deposit
+1,"Fernandez, Eilyn",40,,,,,,,,,,Direct deposit
+1,"Fonseca, David",40.02,,,,,,,,,,Direct deposit
+1,"Garcia, Jose",46.8,,,,,,,,,,Direct deposit
+1,"Guajardo Flores, Cristina",20.5,,,,,,,,,,Direct deposit
+1,"Hernandez, Daniela",40,,,,,,,,,,Direct deposit
+1,"*Hipolito, Raul",38.68,,,,,,,,,,Direct deposit
+1,"Howard, Cierra",40,,,,,,,,,,Direct deposit
+1,"Lamprea, Sandra",40,,,,,,,,,,Direct deposit
+1,"Lopez, Yuri D",40,,,,,,,,,,Direct deposit
+1,"Lopez Prieto, Yohara",40.68,,,,,,,,,,Direct deposit
+1,"Madrid, Oswaldo",37.27,,,,,,,,,,Direct deposit
+1,"Marin, Gloria",40,,,,,,,,,,Direct deposit
+1,"McKenzie, Arther",55.47,,,,,,,,,,Direct deposit
+1,"Mendez, Eloisa",38.5,,,,,,,,,,Direct deposit
+1,"Ozal, Ines",40,,,,,,,,,,Direct deposit
+1,"Pena Duarte, Patricia M",40,,,,,,,,,,Direct deposit
+1,"Pichardo, Mirna",40.03,,,,,,,,,,Direct deposit
+1,"Ramirez, Lusari L",31.82,,,,,,,,,,Direct deposit
+1,"Rodriguez, Raidel",27.38,,,,,,,,,,Direct deposit
+1,"Trochez, Francisco J J",38.52,,,,,,,,,,Direct deposit
+1,"Trochez, Jose F",42.22,,,,,,,,,,Direct deposit
+1,"Valencia, Kenia",39.38,,,,,,,,,,Direct deposit
+1,"Wilson, Quenesha",40,,,,,,,,,,Direct deposit
+1,"Acuna, Pedro X",86.67,,,,,,,,,,Direct deposit
+1,"Duarte, Jose",86.67,,,,,,,,,,Direct deposit
+1,"Lanman, Monica M",86.67,,,,,,,,,,Direct deposit
+1,"Llorente Alvarado, Alejandro G",86.67,,,,,,,,,,Direct deposit
+1,"McClain, Mirthala A",86.67,,,,,,,,,,Direct deposit
+1,"Mead, David",86.67,,,,,,,,,,Direct deposit
+1,"Pacheco, Carlos",86.67,,,,,,,,,,Direct deposit
+1,"Quintanar, Ricardo",86.67,,,,,,,,,,Direct deposit
+1,"Valadez, Elizabeth V",86.67,,,,,,,,,,Direct deposit
+1,"Wallace, Chelsea",86.67,,,,,,,,,,Direct deposit
+1,"Aldama, Edith J",40,,,,,,,,,,Direct deposit
+1,"Aliendres, Yulis",40.4,,,,,,,,,,Direct deposit
+1,"Canava, Samantha",38.95,,,,,,,,,,Direct deposit
+1,"Cruz, Trinidad",51.07,,,,,,,,,,Direct deposit
+1,"Dubergel, Yordis",40,,,,,,,,,,Direct deposit
+1,"Escobar, Sidia R",40.27,,,,,,,,,,Direct deposit
+1,"Fernandez, Eilyn",40,,,,,,,,,,Direct deposit
+1,"Fonseca, David",39.97,,,,,,,,,,Direct deposit
+1,"Garcia, Jose",42.12,,,,,,,,,,Direct deposit
+1,"Guajardo Flores, Cristina",20.5,,,,,,,,,,Direct deposit
+1,"Hernandez, Daniela",40,,,,,,,,,,Direct deposit
+1,"*Hipolito, Raul",36.82,,,,,,,,,,Direct deposit
+1,"Howard, Cierra",40,,,,,,,,,,Direct deposit
+1,"Lamprea, Sandra",40,,,,,,,,,,Direct deposit
+1,"Lopez, Yuri D",40,,,,,,,,,,Direct deposit
+1,"Lopez Prieto, Yohara",40.67,,,,,,,,,,Direct deposit
+1,"Madrid, Oswaldo",36.6,,,,,,,,,,Direct deposit
+1,"Marin, Gloria",40,,,,,,,,,,Direct deposit
+1,"McKenzie, Arther",42.53,,,,,,,,,,Direct deposit
+1,"Mendez, Eloisa",16,,,,,,,,,,Direct deposit
+1,"Ozal, Ines",40,,,,,,,,,,Direct deposit
+1,"Pena Duarte, Patricia M",40,,,,,,,,,,Direct deposit
+1,"Pichardo, Mirna",40.03,,,,,,,,,,Direct deposit
+1,"Ramirez, Lusari L",29.05,,,,,,,,,,Direct deposit
+1,"Rodriguez, Raidel",33.2,,,,,,,,,,Direct deposit
+1,"Trochez, Francisco J J",41,,,,,,,,,,Direct deposit
+1,"Trochez, Jose F",41.35,,,,,,,,,,Direct deposit
+1,"Valencia, Kenia",18.68,,,,,,,,,,Direct deposit
+1,"Wilson, Quenesha",40,,,,,,,,,,Direct deposit
+1,"Aldama, Edith J",40.05,,,,,,,,,,Direct deposit
+1,"Aliendres, Yulis",40.37,,,,,,,,,,Direct deposit
+1,"Canava, Samantha",33.47,,,,,,,,,,Direct deposit
+1,"Cruz, Trinidad",39.88,,,,,,,,,,Direct deposit
+1,"Dubergel, Yordis",37.3,,,,,,,,,,Direct deposit
+1,"Escobar, Sidia R",40.13,,,,,,,,,,Direct deposit
+1,"Fernandez, Eilyn",40,,,,,,,,,,Direct deposit
+1,"Fonseca, David",38.82,,,,,,,,,,Direct deposit
+1,"Garcia, Jose",39.48,,,,,,,,,,Direct deposit
+1,"Guajardo Flores, Cristina",22,,,,,,,,,,Direct deposit
+1,"Hernandez, Daniela",40,,,,,,,,,,Direct deposit
+1,"*Hipolito, Raul",26.52,,,,,,,,,,Direct deposit
+1,"Howard, Cierra",40,,,,,,,,,,Direct deposit
+1,"Lamprea, Sandra",40,,,,,,,,,,Direct deposit
+1,"Lopez, Yuri D",40,,,,,,,,,,Direct deposit
+1,"Lopez Prieto, Yohara",40.08,,,,,,,,,,Direct deposit
+1,"Madrid, Oswaldo",37.32,,,,,,,,,,Direct deposit
+1,"Marin, Gloria",40,,,,,,,,,,Direct deposit
+1,"McKenzie, Arther",39.23,,,,,,,,,,Direct deposit
+1,"Mendez, Eloisa",40,,,,,,,,,,Direct deposit
+1,"Ozal, Ines",40,,,,,,,,,,Direct deposit
+1,"Pena Duarte, Patricia M",40,,,,,,,,,,Direct deposit
+1,"Pichardo, Mirna",40,,,,,,,,,,Direct deposit
+1,"Ramirez, Lusari L",29.88,,,,,,,,,,Direct deposit
+1,"Rodriguez, Raidel",34.37,,,,,,,,,,Direct deposit
+1,"Trochez, Jose F",47.62,,,,,,,,,,Direct deposit
+1,"Valencia, Kenia",8.45,,,,,,,,,,Direct deposit
+1,"Wilson, Quenesha",40,,,,,,,,,,Direct deposit
+1,"Acuna, Pedro X",86.67,,,,,,,,,,Direct deposit
+1,"Duarte, Jose",86.67,,,,,,,,,,Direct deposit
+1,"Lanman, Monica M",86.67,,,,,,,,,,Direct deposit
+1,"Llorente Alvarado, Alejandro G",86.67,,,,,,,,,,Direct deposit
+1,"McClain, Mirthala A",86.67,,,,,,,,,,Direct deposit
+1,"Mead, David",86.67,,,,,,,,,,Direct deposit
+1,"Pacheco, Carlos",86.67,,,,,,,,,,Direct deposit
+1,"Quintanar, Ricardo",86.67,,,,,,,,,,Direct deposit
+1,"Valadez, Elizabeth V",86.67,,,,,,,,,,Direct deposit
+1,"Wallace, Chelsea",86.67,,,,,,,,,,Direct deposit
+1,"Aldama, Edith J",32,,,,,,,,,,Direct deposit
+1,"Aliendres, Yulis",40.13,,,,,,,,,,Direct deposit
+1,"Canava, Samantha",39.15,,,,,,,,,,Direct deposit
+1,"Cruz, Trinidad",42.45,,,,,,,,,,Direct deposit
+1,"Dubergel, Yordis",39.57,,,,,,,,,,Direct deposit
+1,"Escobar, Sidia R",39.77,,,,,,,,,,Direct deposit
+1,"Fernandez, Eilyn",40,,,,,,,,,,Direct deposit
+1,"Fonseca, David",40.15,,,,,,,,,,Direct deposit
+1,"Garcia, Jose",38.87,,,,,,,,,,Direct deposit
+1,"Guajardo Flores, Cristina",24,,,,,,,,,,Direct deposit
+1,"Hernandez, Daniela",40,,,,,,,,,,Direct deposit
+1,"*Hipolito, Raul",24.77,,,,,,,,,,Direct deposit
+1,"Howard, Cierra",40,,,,,,,,,,Direct deposit
+1,"Lamprea, Sandra",40,,,,,,,,,,Direct deposit
+1,"Lopez, Yuri D",40,,,,,,,,,,Direct deposit
+1,"Lopez Prieto, Yohara",40,,,,,,,,,,Direct deposit
+1,"Madrid, Oswaldo",36.65,,,,,,,,,,Direct deposit
+1,"Marin, Gloria",40,,,,,,,,,,Direct deposit
+1,"McKenzie, Arther",38.93,,,,,,,,,,Direct deposit
+1,"Mendez, Eloisa",40,,,,,,,,,,Direct deposit
+1,"Ozal, Ines",40,,,,,,,,,,Direct deposit
+1,"Pena Duarte, Patricia M",40,,,,,,,,,,Direct deposit
+1,"Pichardo, Mirna",40,,,,,,,,,,Direct deposit
+1,"Ramirez, Lusari L",34.18,,,,,,,,,,Direct deposit
+1,"Rodriguez, Raidel",20.4,,,,,,,,,,Direct deposit
+1,"Trochez, Jose F",50.17,,,,,,,,,,Direct deposit
+1,"Valencia, Kenia",16.05,,,,,,,,,,Direct deposit
+1,"Wilson, Quenesha",40,,,,,,,,,,Direct deposit
+1,"Aldama, Edith J",39.58,,,,,,,,,,Direct deposit
+1,"Aliendres, Yulis",39.43,,,,,,,,,,Direct deposit
+1,"Canava, Samantha",40,,,,,,,,,,Direct deposit
+1,"Cruz, Trinidad",41,,,,,,,,,,Direct deposit
+1,"Dubergel, Yordis",40,,,,,,,,,,Direct deposit
+1,"Escobar, Sidia R",39.83,,,,,,,,,,Direct deposit
+1,"Fernandez, Eilyn",40,,,,,,,,,,Direct deposit
+1,"Fonseca, David",39.78,,,,,,,,,,Direct deposit
+1,"Garcia, Jose",34.9,,,,,,,,,,Direct deposit
+1,"Guajardo Flores, Cristina",21,,,,,,,,,,Direct deposit
+1,"Hernandez, Daniela",40,,,,,,,,,,Direct deposit
+1,"*Hipolito, Raul",24.97,,,,,,,,,,Direct deposit
+1,"Howard, Cierra",40,,,,,,,,,,Direct deposit
+1,"Lamprea, Sandra",40,,,,,,,,,,Direct deposit
+1,"Lopez, Yuri D",40,,,,,,,,,,Direct deposit
+1,"Lopez Prieto, Yohara",40.68,,,,,,,,,,Direct deposit
+1,"Madrid, Oswaldo",37.1,,,,,,,,,,Direct deposit
+1,"Marin, Gloria",40,,,,,,,,,,Direct deposit
+1,"McKenzie, Arther",42,,,,,,,,,,Direct deposit
+1,"Mendez, Eloisa",40,,,,,,,,,,Direct deposit
+1,"Ozal, Ines",40.63,,,,,,,,,,Direct deposit
+1,"Pena Duarte, Patricia M",40,,,,,,,,,,Direct deposit
+1,"Pichardo, Mirna",40.4,,,,,,,,,,Direct deposit
+1,"Ramirez, Lusari L",30.35,,,,,,,,,,Direct deposit
+1,"Rodriguez, Raidel",41,,,,,,,,,,Direct deposit
+1,"Trochez, Jose F",42.23,,,,,,,,,,Direct deposit
+1,"Valencia, Kenia",31.77,,,,,,,,,,Direct deposit
+1,"Wilson, Quenesha",40,,,,,,,,,,Direct deposit
+1,"Aldama, Edith J",41.98,,,,,,,,,,Direct deposit
+1,"Aliendres, Yulis",49.62,,,,,,,,,,Direct deposit
+1,"Canava, Samantha",38.17,,,,,,,,,,Direct deposit
+1,"Cruz, Trinidad",57.78,,,,,,,,,,Direct deposit
+1,"Dubergel, Yordis",42.28,,,,,,,,,,Direct deposit
+1,"Escobar, Sidia R",48.98,,,,,,,,,,Direct deposit
+1,"Fernandez, Eilyn",40,,,,,,,,,,Direct deposit
+1,"Fonseca, David",40.07,,,,,,,,,,Direct deposit
+1,"Garcia, Jose",38.2,,,,,,,,,,Direct deposit
+1,"Guajardo Flores, Cristina",21,,,,,,,,,,Direct deposit
+1,"Hernandez, Daniela",40,,,,,,,,,,Direct deposit
+1,"*Hipolito, Raul",31.83,,,,,,,,,,Direct deposit
+1,"Howard, Cierra",40,,,,,,,,,,Direct deposit
+1,"Lamprea, Sandra",40,,,,,,,,,,Direct deposit
+1,"Lopez, Yuri D",40,,,,,,,,,,Direct deposit
+1,"Lopez Prieto, Yohara",43,,,,,,,,,,Direct deposit
+1,"Madrid, Oswaldo",46.15,,,,,,,,,,Direct deposit
+1,"Marin, Gloria",40,,,,,,,,,,Direct deposit
+1,"McKenzie, Arther",49.68,,,,,,,,,,Direct deposit
+1,"Mendez, Eloisa",40.37,,,,,,,,,,Direct deposit
+1,"Ozal, Ines",40,,,,,,,,,,Direct deposit
+1,"Pena Duarte, Patricia M",40,,,,,,,,,,Direct deposit
+1,"Pichardo, Mirna",49.1,,,,,,,,,,Direct deposit
+1,"Ramirez, Lusari L",30.63,,,,,,,,,,Direct deposit
+1,"Rodriguez, Raidel",42.2,,,,,,,,,,Direct deposit
+1,"Trochez, Jose F",52.12,,,,,,,,,,Direct deposit
+1,"Valencia, Kenia",11.82,,,,,,,,,,Direct deposit
+1,"Wilson, Quenesha",40,,,,,,,,,,Direct deposit
+1,"Acuna, Pedro X",86.67,,,,,,,,,,Direct deposit
+1,"Duarte, Jose",86.67,,,,,,,,,,Direct deposit
+1,"Lanman, Monica M",86.67,,,,,,,,,,Direct deposit
+1,"Llorente Alvarado, Alejandro G",86.67,,,,,,,,,,Direct deposit
+1,"McClain, Mirthala A",86.67,,,,,,,,,,Direct deposit
+1,"Mead, David",86.67,,,,,,,,,,Direct deposit
+1,"Pacheco, Carlos",86.67,,,,,,,,,,Direct deposit
+1,"Quintanar, Ricardo",86.67,,,,,,,,,,Direct deposit
+1,"Valadez, Elizabeth V",86.67,,,,,,,,,,Direct deposit
+1,"Wallace, Chelsea",86.67,,,,,,,,,,Direct deposit
+1,"Aldama, Edith J",40,,,,,,,,,,Direct deposit
+1,"Aliendres, Yulis",40,,,,,,,,,,Direct deposit
+1,"Canava, Samantha",40.07,,,,,,,,,,Direct deposit
+1,"Cruz, Trinidad",53.8,,,,,,,,,,Direct deposit
+1,"Dubergel, Yordis",40,,,,,,,,,,Direct deposit
+1,"Escobar, Sidia R",40.73,,,,,,,,,,Direct deposit
+1,"Fernandez, Eilyn",40,,,,,,,,,,Direct deposit
+1,"Fonseca, David",40,,,,,,,,,,Direct deposit
+1,"Garcia, Jose",35.77,,,,,,,,,,Direct deposit
+1,"Guajardo Flores, Cristina",20,,,,,,,,,,Direct deposit
+1,"Hernandez, Daniela",40,,,,,,,,,,Direct deposit
+1,"*Hipolito, Raul",30.02,,,,,,,,,,Direct deposit
+1,"Howard, Cierra",40,,,,,,,,,,Direct deposit
+1,"Lamprea, Sandra",40,,,,,,,,,,Direct deposit
+1,"Lopez, Yuri D",40,,,,,,,,,,Direct deposit
+1,"Madrid, Oswaldo",40,,,,,,,,,,Direct deposit
+1,"Marin, Gloria",40,,,,,,,,,,Direct deposit
+1,"McKenzie, Arther",46.05,,,,,,,,,,Direct deposit
+1,"Mendez, Eloisa",40.55,,,,,,,,,,Direct deposit
+1,"Ozal, Ines",40.12,,,,,,,,,,Direct deposit
+1,"Pena Duarte, Patricia M",40,,,,,,,,,,Direct deposit
+1,"Pichardo, Mirna",40.73,,,,,,,,,,Direct deposit
+1,"Ramirez, Lusari L",32.5,,,,,,,,,,Direct deposit
+1,"Rodriguez, Raidel",30.18,,,,,,,,,,Direct deposit
+1,"Trochez, Jose F",41.72,,,,,,,,,,Direct deposit
+1,"Valencia, Kenia",24.68,,,,,,,,,,Direct deposit
+1,"Wilson, Quenesha",40,,,,,,,,,,Direct deposit
+1,"Aldama, Edith J",40,,,,,,,,,,Direct deposit
+1,"Aliendres, Yulis",40.73,,,,,,,,,,Direct deposit
+1,"Canava, Samantha",33.57,,,,,,,,,,Direct deposit
+1,"Cruz, Trinidad",43.88,,,,,,,,,,Direct deposit
+1,"Dubergel, Yordis",40.02,,,,,,,,,,Direct deposit
+1,"Escobar, Sidia R",40.2,,,,,,,,,,Direct deposit
+1,"Fernandez, Eilyn",40,,,,,,,,,,Direct deposit
+1,"Fonseca, David",40.02,,,,,,,,,,Direct deposit
+1,"Garcia, Jose",41.28,,,,,,,,,,Direct deposit
+1,"Guajardo Flores, Cristina",19.5,,,,,,,,,,Direct deposit
+1,"Hernandez, Daniela",40,,,,,,,,,,Direct deposit
+1,"*Hipolito, Raul",42.83,,,,,,,,,,Direct deposit
+1,"Howard, Cierra",40,,,,,,,,,,Direct deposit
+1,"Lamprea, Sandra",40,,,,,,,,,,Direct deposit
+1,"Lopez, Yuri D",40,,,,,,,,,,Direct deposit
+1,"Madrid, Oswaldo",38.7,,,,,,,,,,Direct deposit
+1,"Marin, Gloria",40,,,,,,,,,,Direct deposit
+1,"McKenzie, Arther",56.58,,,,,,,,,,Direct deposit
+1,"Mendez, Eloisa",40.03,,,,,,,,,,Direct deposit
+1,"Ozal, Ines",39,,,,,,,,,,Direct deposit
+1,"Pena Duarte, Patricia M",40,,,,,,,,,,Direct deposit
+1,"Pichardo, Mirna",40.38,,,,,,,,,,Direct deposit
+1,"Ramirez, Lusari L",31,,,,,,,,,,Direct deposit
+1,"Rodriguez, Raidel",32,,,,,,,,,,Direct deposit
+1,"Trochez, Jose F",40,,,,,,,,,,Direct deposit
+1,"Valencia, Kenia",21.15,,,,,,,,,,Direct deposit
+1,"Wilson, Quenesha",40,,,,,,,,,,Direct deposit
+1,,27322.82,,,,,,,,,,
